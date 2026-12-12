@@ -1,0 +1,16 @@
+# Secrets
+.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local API response cache
+.cache/
+
+# Never commit the confidential assessment document
+*Assessment*.pdf
+Joveo*.pdf

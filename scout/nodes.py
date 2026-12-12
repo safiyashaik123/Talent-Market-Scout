@@ -1,0 +1,298 @@
+"""Graph nodes. Each node is a small function: read state, do ONE job, return the changed keys."""
+import json
+import math
+import statistics
+from collections import Counter
+from datetime import datetime, timezone
+from typing import Any
+
+from langchain_core.messages import HumanMessage, SystemMessage
+from langgraph.types import interrupt
+
+from .adzuna_client import ADZUNA_COUNTRIES
+from .config import Settings
+from .dedupe import dedupe_postings
+from .llm import invoke_structured
+from .prompts import CLARITY_SYSTEM, FETCH_SYSTEM, PLAN_SYSTEM
+from .schemas import ClarityCheck, SearchPlan
+
+MAX_TOOL_CALLS = 3
+
+
+def _answer_text(reply: Any) -> str:
+    """The UI may resume with a string, a list of answers, or a dict. Normalise to text."""
+    if isinstance(reply, str):
+        return reply.strip()
+    if isinstance(reply, (list, tuple)):
+        return "; ".join(str(x).strip() for x in reply if str(x).strip())
+    if isinstance(reply, dict):
+        return json.dumps(reply)
+    return str(reply or "").strip()
+
+
+def _clarification_text(state: dict) -> str:
+    history = state.get("clarification_answers") or []
+    if not history:
+        return ""
+    lines = ["Clarification so far:"]
+    for h in history:
+        lines.append(f"Questions: {' | '.join(h['questions'])}")
+        lines.append(f"User answer: {h['answer'] or '(blank)'}")
+    return "\n".join(lines)
+
+
+class ScoutNodes:
+    def __init__(self, llm: Any, search_tool: Any, settings: Settings):
+        self.llm = llm
+        self.search_tool = search_tool
+        self.settings = settings
+
+    # ---------------------------------------------------------------- Step 1
+    def intake(self, state: dict) -> dict:
+        role = (state.get("role") or "").strip()
+        location = (state.get("location") or "").strip()
+        details = (state.get("details") or "").strip()
+        return {
+            "role": role,
+            "location": location,
+            "details": details,
+            "is_clear": False,
+            "clarification_answers": [],
+            "clarification_rounds": 0,
+            "postings": [],
+            "retry_count": 0,
+            "total_available": 0,
+            "run_notes": [f"Request: role='{role}', location='{location}', details='{details}'."],
+        }
+
+    # ---------------------------------------------------------------- Step 2
+    def check_clarity(self, state: dict) -> dict:
+        role, location = state["role"], state["location"]
+        rounds = state.get("clarification_rounds", 0)
+
+        # Cheap deterministic guard: no point asking the LLM about an empty field.
+        if not role or not location:
+            missing = [n for n, v in (("job role", role), ("location", location)) if not v]
+            if rounds >= self.settings.max_clarify_rounds:
+                return {
+                    "is_clear": False,
+                    "fatal_error": f"The request is missing its {' and '.join(missing)} after {rounds} clarification round(s).",
+                }
+            return {
+                "is_clear": False,
+                "clarifying_questions": [f"What {m} should I research?" for m in missing],
+                "resolved_role": role,
+                "resolved_location": location,
+            }
+
+        text = f"Role: {role}\nLocation: {location}\nDetails: {state.get('details') or '(none)'}"
+        extra = _clarification_text(state)
+        if extra:
+            text += "\n\n" + extra
+        check: ClarityCheck = invoke_structured(
+            self.llm.with_structured_output(ClarityCheck),
+            [SystemMessage(content=CLARITY_SYSTEM), HumanMessage(content=text)],
+        )
+        questions = [q.strip() for q in check.questions if q.strip()][:3]
+        is_clear = check.is_clear or not questions  # "unclear" but no question to ask = go on
+        notes = [f"Assumption: {a}" for a in check.assumptions]
+        if not is_clear and rounds >= self.settings.max_clarify_rounds:
+            notes.append(
+                f"Clarification limit reached ({rounds} round(s)); continuing with the best interpretation: "
+                f"'{check.role}' in '{check.location}'."
+            )
+        return {
+            "is_clear": is_clear,
+            "clarifying_questions": questions,
+            "resolved_role": check.role.strip() or role,
+            "resolved_location": check.location.strip() or location,
+            "run_notes": notes,
+        }
+
+    def clarify(self, state: dict) -> dict:
+        """The human-in-the-loop pause.
+
+        Rules from the LangGraph docs: on resume this node re-runs from the TOP, so there must be
+        no side effects before interrupt(); and interrupt() must not sit inside a bare try/except.
+        """
+        questions = state.get("clarifying_questions", [])
+        rounds = state.get("clarification_rounds", 0)
+        reply = interrupt({"type": "clarification", "round": rounds + 1, "questions": questions})
+        answer = _answer_text(reply)
+        history = list(state.get("clarification_answers", []))
+        history.append({"round": rounds + 1, "questions": questions, "answer": answer})
+        return {
+            "clarification_answers": history,
+            "clarification_rounds": rounds + 1,
+            "run_notes": [f"Asked: {' | '.join(questions)} -> Answered: {answer or '(blank)'}"],
+        }
+
+    # ---------------------------------------------------------------- Step 3
+    def plan(self, state: dict) -> dict:
+        role = state.get("resolved_role") or state["role"]
+        location = state.get("resolved_location") or state["location"]
+        text = f"Role: {role}\nLocation: {location}\nDetails: {state.get('details') or '(none)'}"
+        extra = _clarification_text(state)
+        if extra:
+            text += "\n\n" + extra
+        plan: SearchPlan = invoke_structured(
+            self.llm.with_structured_output(SearchPlan),
+            [SystemMessage(content=PLAN_SYSTEM), HumanMessage(content=text)],
+        )
+        country = plan.country_code.lower().strip()
+        if country not in ADZUNA_COUNTRIES:
+            return {
+                "fatal_error": (
+                    f"Adzuna has no job data for '{location}' (country code '{country}'). "
+                    "I can't produce an evidence-backed brief for this location."
+                )
+            }
+        variants: list[str] = []
+        for v in plan.title_variants:
+            v = v.strip()
+            if v and v.lower() not in [x.lower() for x in variants]:
+                variants.append(v)
+        variants = (variants or [role])[:MAX_TOOL_CALLS]
+        clean = {
+            "country_code": country,
+            "title_variants": variants,
+            "where": plan.where.strip(),
+            "max_days_old": min(max(plan.max_days_old, 1), 365),
+            "target_postings": min(max(plan.target_postings, 20), 300),
+            "rationale": plan.rationale,
+        }
+        return {
+            "search_plan": clean,
+            "run_notes": [
+                f"Search plan: country={country}, where='{clean['where'] or 'whole country'}', "
+                f"titles={variants}, last {clean['max_days_old']} days, target {clean['target_postings']} postings."
+            ],
+        }
+
+    def fetch(self, state: dict) -> dict:
+        """Let the model call the jobs tool, then run the calls with guard-rails.
+
+        The model chooses WHICH title keywords to search (`what`). Country, location, recency and
+        paging come from the validated plan, so a wrong model guess cannot send us to the wrong market.
+        """
+        plan = state["search_plan"]
+        messages = [
+            SystemMessage(content=FETCH_SYSTEM),
+            HumanMessage(content="Search plan:\n" + json.dumps(plan, indent=2)),
+        ]
+        ai = self.llm.bind_tools([self.search_tool]).invoke(messages)
+        calls = list(getattr(ai, "tool_calls", None) or [])[:MAX_TOOL_CALLS]
+        notes: list[str] = []
+        if not calls:
+            calls = [{"name": self.search_tool.name, "args": {"what": v}} for v in plan["title_variants"]]
+            notes.append("The model made no tool call, so the search plan's title variants were searched directly.")
+
+        per_call_target = math.ceil(plan["target_postings"] / max(1, len(calls)))
+        pages = max(1, min(3, math.ceil(per_call_target / 50)))
+
+        new_postings: list[dict[str, Any]] = []
+        errors: list[str] = []
+        fatal = ""
+        total_available = state.get("total_available", 0)
+        for call in calls:
+            what = str((call.get("args") or {}).get("what") or plan["title_variants"][0]).strip()
+            out = self.search_tool.invoke(
+                {
+                    "country": plan["country_code"],
+                    "what": what,
+                    "where": plan["where"],
+                    "max_days_old": plan["max_days_old"],
+                    "results_per_page": 50,
+                    "pages": pages,
+                }
+            )
+            new_postings.extend(out.get("postings", []))
+            total_available = max(total_available, out.get("total_count", 0))
+            if out.get("error"):
+                errors.append(f"search '{what}': {out['error']}")
+                if out.get("error_type") == "auth":
+                    fatal = out["error"]
+
+        before = len(state.get("postings", []))
+        merged = dedupe_postings(list(state.get("postings", [])) + new_postings)
+        round_no = state.get("retry_count", 0) + 1
+        notes.append(
+            f"Fetch round {round_no}: {len(new_postings)} postings returned, "
+            f"{len(merged) - before} new after removing duplicates ({len(merged)} total)."
+        )
+        update: dict[str, Any] = {
+            "postings": merged,
+            "total_available": total_available,
+            "fetch_errors": errors,
+            "run_notes": notes,
+        }
+        if fatal:
+            update["fatal_error"] = fatal
+        return update
+
+    def broaden(self, state: dict) -> dict:
+        """Widen the search (deterministic, so the behaviour is predictable and explainable)."""
+        retry = state.get("retry_count", 0) + 1
+        plan = dict(state["search_plan"])
+        if retry == 1:
+            plan["max_days_old"] = max(plan["max_days_old"], 90)
+            msg = f"Broadened search (retry 1): postings from the last {plan['max_days_old']} days."
+        else:
+            plan["max_days_old"] = max(plan["max_days_old"], 180)
+            had_where = plan["where"]
+            plan["where"] = ""
+            msg = (
+                f"Broadened search (retry {retry}): last {plan['max_days_old']} days"
+                + (f" and whole country instead of '{had_where}'." if had_where else ".")
+            )
+        return {"search_plan": plan, "retry_count": retry, "run_notes": [msg]}
+
+    # ---------------------------------------------------------------- outputs
+    def preview(self, state: dict) -> dict:
+        """DAY 1 PLACEHOLDER for the analysis + brief. Real counts only, no LLM, nothing invented."""
+        postings = state.get("postings", [])
+        plan = state.get("search_plan", {})
+        notes = []
+        if len(postings) < self.settings.min_postings:
+            notes.append(
+                f"Only {len(postings)} postings found (target minimum {self.settings.min_postings}); "
+                "treat all findings as directional."
+            )
+        employers = Counter(p["company"] for p in postings if p.get("company"))
+        ages = []
+        now = datetime.now(timezone.utc)
+        for p in postings:
+            try:
+                created = datetime.fromisoformat(p["created"].replace("Z", "+00:00"))
+                if created.tzinfo is None:
+                    created = created.replace(tzinfo=timezone.utc)
+                ages.append((now - created).days)
+            except (KeyError, ValueError, AttributeError):
+                continue
+        disclosed = [p for p in postings if p.get("salary_min") and not p.get("salary_is_predicted")]
+        lines = [
+            f"# Market snapshot (Day 1 preview): {state.get('resolved_role') or state['role']}, "
+            f"{state.get('resolved_location') or state['location']}",
+            "",
+            f"- Unique postings fetched: **{len(postings)}** (Adzuna reports about {state.get('total_available', 0)} matches)",
+            f"- Median posting age: {statistics.median(ages):.0f} days" if ages else "- Posting age: unavailable",
+            f"- Postings with employer-stated pay: {len(disclosed)} ({len(disclosed) * 100 // max(1, len(postings))}%)",
+            "",
+            "## Top employers",
+        ]
+        lines += [f"- {name}: {n}" for name, n in employers.most_common(5)] or ["- none found"]
+        lines += ["", "## Sample titles"]
+        lines += [f"- {p['title']} ({p['company'] or 'unknown'})" for p in postings[:5]] or ["- none"]
+        lines += ["", "## Run notes"] + [f"- {n}" for n in state.get("run_notes", []) + notes]
+        return {"report_markdown": "\n".join(lines), "run_notes": notes}
+
+    def failed(self, state: dict) -> dict:
+        """Explain the failure. We never fall back to made-up market insights."""
+        reason = state.get("fatal_error")
+        if not reason:
+            reason = "No job postings could be retrieved for this request, even after broadening the search."
+        lines = ["# Could not produce a market brief", "", f"**Reason:** {reason}", ""]
+        if state.get("fetch_errors"):
+            lines += ["## Jobs API errors"] + [f"- {e}" for e in state["fetch_errors"]] + [""]
+        lines += ["## Run notes"] + [f"- {n}" for n in state.get("run_notes", [])]
+        return {"report_markdown": "\n".join(lines), "fatal_error": reason}

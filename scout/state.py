@@ -1,0 +1,34 @@
+"""The typed graph state: the single object every node reads from and writes to.
+
+Each node returns only the keys it changes. LangGraph merges them into the state.
+Fields annotated with operator.add are APPENDED to instead of replaced (a "reducer").
+"""
+import operator
+from typing import Annotated, Any, TypedDict
+
+
+class ScoutState(TypedDict, total=False):
+    # --- Input (Step 1) ---
+    role: str
+    location: str
+    details: str  # optional free text: seniority, remote/on-site, currency...
+
+    # --- Clarification (Step 2) ---
+    is_clear: bool
+    clarifying_questions: list[str]
+    clarification_answers: list[dict[str, Any]]  # [{round, questions, answer}]
+    clarification_rounds: int
+    resolved_role: str  # role after the LLM merged the user's answers
+    resolved_location: str
+
+    # --- Plan + retrieval (Step 3) ---
+    search_plan: dict[str, Any]
+    postings: list[dict[str, Any]]  # deduplicated, normalised postings
+    total_available: int  # how many matches Adzuna says exist (largest seen)
+    retry_count: int  # how many times we have broadened the search
+    fetch_errors: Annotated[list[str], operator.add]
+
+    # --- Control / output ---
+    fatal_error: str  # set when the run cannot continue honestly
+    report_markdown: str  # Day 1: preview. Day 2: the full brief.
+    run_notes: Annotated[list[str], operator.add]  # audit trail shown in the brief
