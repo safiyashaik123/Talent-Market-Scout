@@ -4,7 +4,7 @@ from langgraph.types import Command
 
 from scout.graph import build_graph
 from scout.schemas import ClarityCheck
-from tests.fakes import FakeLLM, empty, make_fake_search_tool, make_settings, ok
+from tests.fakes import FakeLLM, empty, make_fake_search_tool, make_settings, ok, ok_titles, verdicts_for
 
 
 def clear_check(text: str) -> ClarityCheck:
@@ -85,7 +85,7 @@ def test_too_few_postings_broadens_at_most_twice_then_continues():
     assert [c["max_days_old"] for c in calls] == [30, 90, 180]
     assert calls[2]["where"] == ""  # second retry drops the location
     assert len(result["postings"]) == 1  # duplicates were removed
-    assert any("Only 1 postings found" in n for n in result["run_notes"])
+    assert any("Only 1 relevant postings found" in n for n in result["run_notes"])
     assert "Market snapshot" in result["report_markdown"]  # continued with what we had
 
 
@@ -143,3 +143,63 @@ def test_missing_role_asks_without_calling_the_llm():
     result, _ = start(graph, "", "Bangalore")
     assert result["__interrupt__"][0].value["questions"] == ["What job role should I research?"]
     assert llm.clarity_prompts == []
+
+
+# ------------------------------------------------------------------ Day 2, Step 1: relevance in the loop
+def test_irrelevant_postings_do_not_count_toward_enough_and_trigger_broadening():
+    def handler(n, args):
+        if n == 1:  # 10 fetched, only 3 relevant (min_postings=5)
+            return ok_titles(["Software Engineer"] * 3 + ["Pastry Chef"] * 7, start=0)
+        return ok_titles(["Senior Software Engineer"] * 3, start=100)  # 3 more relevant -> 6
+
+    tool, calls = make_fake_search_tool(handler)
+    graph = build_graph(llm=FakeLLM(clear_check), search_tool=tool, checkpointer=MemorySaver(), settings=make_settings())
+    result, _ = start(graph, "Data Analyst", "Bangalore")
+    assert result["retry_count"] == 1 and len(calls) == 2  # raw count (10) was ignored; relevant count (3) triggered a retry
+    assert len(result["postings"]) == 13  # ALL fetched postings are kept for traceability
+    assert len(result["relevant_postings"]) == 6
+    assert len(result["exclusions"]) == 7
+    assert all("no title or description evidence" in e["reason"] for e in result["exclusions"])
+    assert any("Relevance check: kept 3 of 10" in n for n in result["run_notes"])
+    assert "Market snapshot" in result["report_markdown"]
+
+
+def test_all_postings_irrelevant_fails_honestly_and_keeps_originals():
+    tool, calls = make_fake_search_tool(lambda n, a: ok_titles(["Pastry Chef"] * 10, start=n * 100))
+    graph = build_graph(llm=FakeLLM(clear_check), search_tool=tool, checkpointer=MemorySaver(), settings=make_settings())
+    result, _ = start(graph, "Data Analyst", "Bangalore")
+    assert result["retry_count"] == 2 and len(calls) == 3  # still at most two broadenings
+    assert "none were relevant" in result["report_markdown"]
+    assert len(result["postings"]) == 30 and result["relevant_postings"] == []
+    assert len(result["exclusions"]) == 30
+
+
+def test_borderline_title_is_asked_once_even_across_retry_rounds():
+    def handler(n, args):
+        if n == 1:
+            return ok_titles(["Software Engineer"] * 3 + ["Software Tester"], start=0)
+        return ok_titles(["Software Tester"] + ["Software Engineer"] * 3, start=3)  # tester repeats; 3 new engineers
+
+    tool, calls = make_fake_search_tool(handler)
+    llm = FakeLLM(clear_check, relevance=verdicts_for(lambda t: False, reason="testing job"))
+    graph = build_graph(llm=llm, search_tool=tool, checkpointer=MemorySaver(), settings=make_settings())
+    result, _ = start(graph, "Data Analyst", "Bangalore")
+    assert len(llm.relevance_prompts) == 1  # the verdict was carried in state to round 2
+    assert result["relevance_verdicts"]["software tester"]["relevant"] is False
+    assert len(result["relevant_postings"]) == 6
+    assert any(e["title"] == "Software Tester" and "testing job" in e["reason"] for e in result["exclusions"])
+
+
+def test_relevance_model_failure_does_not_crash_the_run(monkeypatch):
+    from scout import llm as llm_module
+    monkeypatch.setattr(llm_module, "_sleep", lambda s: None)
+
+    def boom(text):
+        raise RuntimeError("429 RESOURCE_EXHAUSTED")
+
+    tool, _ = make_fake_search_tool(lambda n, a: ok_titles(["Software Engineer"] * 4 + ["Software Tester"] * 2))
+    graph = build_graph(llm=FakeLLM(clear_check, relevance=boom), search_tool=tool,
+                        checkpointer=MemorySaver(), settings=make_settings())
+    result, _ = start(graph, "Data Analyst", "Bangalore")
+    assert len(result["relevant_postings"]) == 6  # doubtful postings kept, not silently dropped
+    assert any("kept unverified" in n for n in result["run_notes"])

@@ -19,11 +19,11 @@ class Routers:
     def after_plan(self, state: dict) -> str:
         return "failed" if state.get("fatal_error") else "fetch"
 
-    def after_fetch(self, state: dict) -> str:
-        """Decision 2: enough postings? -> analyse | broaden and fetch again | stop."""
+    def after_relevance(self, state: dict) -> str:
+        """Decision 2: enough RELEVANT postings? -> analyse | broaden and fetch again | stop."""
         if state.get("fatal_error"):
             return "failed"
-        count = len(state.get("postings", []))
+        count = len(state.get("relevant_postings", []))
         if count >= self.settings.min_postings:
             return "enough"
         if state.get("retry_count", 0) < self.settings.max_broaden_retries:

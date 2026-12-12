@@ -1,17 +1,22 @@
 """Fake LLM and fake jobs tool so graph behaviour can be tested without any API keys."""
+import re
+import tempfile
+from pathlib import Path
 from typing import Any, Callable
 
 from langchain_core.messages import AIMessage
 from langchain_core.tools import tool
 
 from scout.config import Settings
-from scout.schemas import ClarityCheck, SearchPlan
+from scout.schemas import ClarityCheck, SearchPlan, TitleVerdict, TitleVerdicts
 
 
 def make_settings(**overrides) -> Settings:
+    # A fresh cache directory per call: on-disk caches (relevance verdicts) must never leak between tests.
     base = dict(
         google_api_key="x", gemini_model="fake", adzuna_app_id="x", adzuna_app_key="x",
-        min_postings=5, max_broaden_retries=2, max_clarify_rounds=2, cache_dir=".cache-test",
+        min_postings=5, max_broaden_retries=2, max_clarify_rounds=2,
+        cache_dir=Path(tempfile.mkdtemp(prefix="scout-test-cache-")),
     )
     base.update(overrides)
     return Settings(**base)
@@ -32,8 +37,11 @@ class _Runner:
 class FakeLLM:
     """Mimics .with_structured_output(Model) and .bind_tools([...]) of a chat model."""
 
-    def __init__(self, clarity: Callable[[str], ClarityCheck], plan: SearchPlan | None = None, make_tool_calls: bool = True):
+    def __init__(self, clarity: Callable[[str], ClarityCheck], plan: SearchPlan | None = None,
+                 make_tool_calls: bool = True, relevance: Callable[[str], TitleVerdicts] | None = None):
         self.clarity_fn = clarity
+        self.relevance_fn = relevance or verdicts_for(lambda title: True)  # default: keep everything
+        self.relevance_prompts: list[str] = []
         self.plan = plan or SearchPlan(
             country_code="us", title_variants=["software engineer"], where="Austin",
             max_days_old=30, target_postings=50,
@@ -50,6 +58,12 @@ class FakeLLM:
             return _Runner(run)
         if schema is SearchPlan:
             return _Runner(lambda messages: self.plan)
+        if schema is TitleVerdicts:
+            def run_relevance(messages):
+                text = _text(messages)
+                self.relevance_prompts.append(text)
+                return self.relevance_fn(text)
+            return _Runner(run_relevance)
         raise ValueError(f"unexpected schema {schema}")
 
     def bind_tools(self, tools):
@@ -64,10 +78,28 @@ class FakeLLM:
         return _Runner(run)
 
 
-def make_posting(i: int, title="Software Engineer", company=None) -> dict[str, Any]:
+_CANDIDATE_LINE = re.compile(r"^(\d+)\. Title: (.*?) \| Snippet:", re.MULTILINE)
+
+
+def candidates_in(prompt_text: str) -> list[tuple[int, str]]:
+    """The numbered (index, title) pairs the relevance prompt asked the model to judge."""
+    return [(int(i), title) for i, title in _CANDIDATE_LINE.findall(prompt_text)]
+
+
+def verdicts_for(is_relevant: Callable[[str], bool], reason: str = "fake reason") -> Callable[[str], TitleVerdicts]:
+    """Build a fake relevance responder: one verdict per numbered title in the prompt."""
+    def respond(prompt_text: str) -> TitleVerdicts:
+        return TitleVerdicts(verdicts=[
+            TitleVerdict(index=i, relevant=is_relevant(title), reason=reason)
+            for i, title in candidates_in(prompt_text)
+        ])
+    return respond
+
+
+def make_posting(i: int, title="Software Engineer", company=None, description="python sql") -> dict[str, Any]:
     return {
         "id": f"id{i}", "title": title, "company": company or f"Company {i % 4}", "location": f"City {i}",
-        "description": "python sql", "salary_min": None, "salary_max": None, "salary_is_predicted": False,
+        "description": description, "salary_min": None, "salary_max": None, "salary_is_predicted": False,
         "contract_type": "", "contract_time": "", "category": "", "created": "2026-12-01T00:00:00Z",
         "url": "", "source_query": title,
     }
@@ -90,6 +122,12 @@ def make_fake_search_tool(handler: Callable[[int, dict], dict]):
 def ok(n: int, start: int = 0) -> dict:
     return {"postings": [make_posting(start + i) for i in range(n)], "total_count": n,
             "pages_fetched": 1, "error": None, "error_type": None}
+
+
+def ok_titles(titles: list[str], start: int = 0) -> dict:
+    """A tool result whose postings have the given titles (ids start+0, start+1, ...)."""
+    return {"postings": [make_posting(start + i, title=t) for i, t in enumerate(titles)],
+            "total_count": len(titles), "pages_fetched": 1, "error": None, "error_type": None}
 
 
 def empty() -> dict:

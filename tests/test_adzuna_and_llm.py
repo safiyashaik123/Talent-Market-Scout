@@ -137,3 +137,36 @@ def test_invoke_structured_gives_up_on_malformed_output(monkeypatch):
     monkeypatch.setattr(llm_module, "_sleep", lambda s: None)
     with pytest.raises(LLMOutputError):
         llm_module.invoke_structured(_Flaky(99, ValueError("bad json")), [])
+
+
+# ------------------------------------------------------------------ pacing and rate-limit backoff
+def test_quota_errors_back_off_exponentially_before_succeeding(monkeypatch):
+    sleeps = []
+    monkeypatch.setattr(llm_module, "_sleep", sleeps.append)
+    monkeypatch.delenv("LLM_MIN_INTERVAL_SECONDS", raising=False)
+    f = _Flaky(2, RuntimeError("429 RESOURCE_EXHAUSTED"))
+    assert llm_module.invoke_structured(f, []) == "ok"
+    assert sleeps == [5.0, 10.0]
+
+
+def test_calls_are_paced_by_the_configured_minimum_interval(monkeypatch):
+    sleeps = []
+    clock = [100.0]
+    monkeypatch.setenv("LLM_MIN_INTERVAL_SECONDS", "5")
+    monkeypatch.setattr(llm_module, "_sleep", sleeps.append)
+    monkeypatch.setattr(llm_module, "_monotonic", lambda: clock[0])
+    monkeypatch.setattr(llm_module, "_last_call_at", 0.0)
+    f = _Flaky(0, None)
+    llm_module.invoke_structured(f, [])  # long since the last call: no wait
+    clock[0] = 101.0
+    llm_module.invoke_structured(f, [])  # only 1s later: wait the remaining 4s
+    assert sleeps == [4.0]
+
+
+def test_no_pacing_by_default(monkeypatch):
+    sleeps = []
+    monkeypatch.delenv("LLM_MIN_INTERVAL_SECONDS", raising=False)
+    monkeypatch.setattr(llm_module, "_sleep", sleeps.append)
+    llm_module.invoke_structured(_Flaky(0, None), [])
+    llm_module.invoke_structured(_Flaky(0, None), [])
+    assert sleeps == []

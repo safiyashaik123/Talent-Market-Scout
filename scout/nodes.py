@@ -14,6 +14,7 @@ from .config import Settings
 from .dedupe import dedupe_postings
 from .llm import invoke_structured
 from .prompts import CLARITY_SYSTEM, FETCH_SYSTEM, PLAN_SYSTEM
+from .relevance import RelevanceFilter
 from .schemas import ClarityCheck, SearchPlan
 
 MAX_TOOL_CALLS = 3
@@ -230,6 +231,23 @@ class ScoutNodes:
             update["fatal_error"] = fatal
         return update
 
+    def filter_relevance(self, state: dict) -> dict:
+        """Decide which fetched postings fit the requested role. Nothing is deleted or edited:
+        `postings` keeps everything; `relevant_postings` and `exclusions` record the decision."""
+        if state.get("fatal_error") or not state.get("postings"):
+            return {"relevant_postings": [], "exclusions": []}
+        plan = state["search_plan"]
+        role = state.get("resolved_role") or state["role"]
+        result = RelevanceFilter(self.llm, cache_dir=self.settings.cache_dir).run(
+            state["postings"], plan["title_variants"], role, state.get("relevance_verdicts", {})
+        )
+        return {
+            "relevant_postings": result.relevant,
+            "exclusions": result.exclusions,
+            "relevance_verdicts": result.verdicts,
+            "run_notes": result.notes,
+        }
+
     def broaden(self, state: dict) -> dict:
         """Widen the search (deterministic, so the behaviour is predictable and explainable)."""
         retry = state.get("retry_count", 0) + 1
@@ -250,12 +268,13 @@ class ScoutNodes:
     # ---------------------------------------------------------------- outputs
     def preview(self, state: dict) -> dict:
         """DAY 1 PLACEHOLDER for the analysis + brief. Real counts only, no LLM, nothing invented."""
-        postings = state.get("postings", [])
+        fetched = state.get("postings", [])
+        postings = state.get("relevant_postings", [])  # only postings judged relevant to the role
         plan = state.get("search_plan", {})
         notes = []
         if len(postings) < self.settings.min_postings:
             notes.append(
-                f"Only {len(postings)} postings found (target minimum {self.settings.min_postings}); "
+                f"Only {len(postings)} relevant postings found (target minimum {self.settings.min_postings}); "
                 "treat all findings as directional."
             )
         employers = Counter(p["company"] for p in postings if p.get("company"))
@@ -274,7 +293,9 @@ class ScoutNodes:
             f"# Market snapshot (Day 1 preview): {state.get('resolved_role') or state['role']}, "
             f"{state.get('resolved_location') or state['location']}",
             "",
-            f"- Unique postings fetched: **{len(postings)}** (Adzuna reports about {state.get('total_available', 0)} matches)",
+            f"- Unique postings fetched: {len(fetched)}; relevant to the requested role: **{len(postings)}** "
+            f"({len(state.get('exclusions', []))} excluded, reasons in run notes; "
+            f"Adzuna reports about {state.get('total_available', 0)} matches)",
             f"- Median posting age: {statistics.median(ages):.0f} days" if ages else "- Posting age: unavailable",
             f"- Postings with employer-stated pay: {len(disclosed)} ({len(disclosed) * 100 // max(1, len(postings))}%)",
             "",
@@ -289,6 +310,11 @@ class ScoutNodes:
     def failed(self, state: dict) -> dict:
         """Explain the failure. We never fall back to made-up market insights."""
         reason = state.get("fatal_error")
+        if not reason and state.get("postings") and not state.get("relevant_postings"):
+            reason = (
+                f"{len(state['postings'])} postings were fetched but none were relevant to "
+                f"'{state.get('resolved_role') or state.get('role')}', even after broadening the search."
+            )
         if not reason:
             reason = "No job postings could be retrieved for this request, even after broadening the search."
         lines = ["# Could not produce a market brief", "", f"**Reason:** {reason}", ""]

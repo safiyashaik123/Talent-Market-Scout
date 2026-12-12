@@ -39,6 +39,20 @@ class SearchPlan(BaseModel):
     rationale: str = Field(default="", description="One sentence explaining the plan.")
 
 
+class TitleVerdict(BaseModel):
+    """The model's relevance verdict for one numbered candidate posting."""
+
+    index: int = Field(description="The number of the candidate posting this verdict is for.")
+    relevant: bool = Field(description="True if the posting belongs to the requested role.")
+    reason: str = Field(default="", description="At most 12 words explaining the verdict.")
+
+
+class TitleVerdicts(BaseModel):
+    """One verdict per numbered candidate posting."""
+
+    verdicts: list[TitleVerdict] = Field(default_factory=list)
+
+
 class JobPosting(BaseModel):
     """One normalised job posting. Salary fields are RAW here; Day 2 normalises them."""
 

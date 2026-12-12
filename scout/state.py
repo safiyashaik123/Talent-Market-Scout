@@ -23,7 +23,10 @@ class ScoutState(TypedDict, total=False):
 
     # --- Plan + retrieval (Step 3) ---
     search_plan: dict[str, Any]
-    postings: list[dict[str, Any]]  # deduplicated, normalised postings
+    postings: list[dict[str, Any]]  # ALL deduplicated postings, never modified or dropped
+    relevant_postings: list[dict[str, Any]]  # subset of `postings` judged relevant (same dicts, untouched)
+    exclusions: list[dict[str, Any]]  # one record per excluded posting: id, title, company, reason, source
+    relevance_verdicts: dict[str, dict[str, Any]]  # borderline title -> model verdict, reused across retry rounds
     total_available: int  # how many matches Adzuna says exist (largest seen)
     retry_count: int  # how many times we have broadened the search
     fetch_errors: Annotated[list[str], operator.add]

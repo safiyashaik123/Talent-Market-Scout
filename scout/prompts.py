@@ -29,7 +29,20 @@ Rules:
 - target_postings: 100 unless the request implies otherwise.
 Use only the information given. Do not invent requirements."""
 
-FETCH_SYSTEM = """You are the data-gathering step of a job-market research agent.
+RELEVANCE_SYSTEM = """You decide whether job postings belong to the role a client wants to hire for.
+
+You receive the requested role, the accepted title variants, and numbered candidate postings
+(a title and a short snippet of the description).
+
+- relevant = true: the posting is that role, a common alternative title for it, a different seniority
+  level of it, or a close variant that a recruiter hiring for this role would treat as the same job.
+- relevant = false: ONLY when the posting is clearly a different occupation that merely shares a word
+  with the role (for example a sales, cooking or driving job).
+- When you are unsure, answer true. Wrongly dropping a valid job is worse than keeping a doubtful one.
+
+Return exactly one verdict per number, using that number as `index`, and a reason of at most 12 words."""
+
+FETCH_SYSTEM ="""You are the data-gathering step of a job-market research agent.
 Use the search_jobs tool to collect real postings for the search plan below.
 Make one tool call per title variant (at most 3 calls). For each call set `what` to that title variant.
 Use the plan's country, where and max_days_old exactly. Do not answer in prose; just call the tool."""
