@@ -86,15 +86,18 @@ class AdzunaClient:
         if where:
             params["where"] = where
 
+        # The returned dict carries `_request_country`: the normalised country code that was put in the
+        # request URL (the cache key includes it too). It is added AFTER the cache write, so cache files
+        # keep their original format and older cache entries stay valid.
         cache_key = self._cache_key(country, page, params)
         cached = self._read_cache(cache_key)
         if cached is not None:
-            return cached
+            return {**cached, "_request_country": country}
 
         url = f"{BASE_URL}/{country}/search/{page}"
         data = self._get_with_retry(url, {**params, "app_id": self.app_id, "app_key": self.app_key})
         self._write_cache(cache_key, data)
-        return data
+        return {**data, "_request_country": country}
 
     # ---------- HTTP with backoff ----------
     def _get_with_retry(self, url: str, params: dict[str, Any]) -> dict[str, Any]:
@@ -156,8 +159,10 @@ def _to_float(value: Any) -> float | None:
         return None
 
 
-def normalize_job(raw: dict[str, Any], source_query: str = "") -> dict[str, Any]:
-    """Turn one raw Adzuna result into a JobPosting dict (missing fields become empty, never invented)."""
+def normalize_job(raw: dict[str, Any], source_query: str = "", source_country: str = "") -> dict[str, Any]:
+    """Turn one raw Adzuna result into a JobPosting dict (missing fields become empty, never invented).
+
+    `source_country` must come from the request that returned the job, never from the job's location text."""
     company = raw.get("company") or {}
     location = raw.get("location") or {}
     category = raw.get("category") or {}
@@ -177,5 +182,6 @@ def normalize_job(raw: dict[str, Any], source_query: str = "") -> dict[str, Any]
         created=str(raw.get("created", "") or ""),
         url=str(raw.get("redirect_url", "") or ""),
         source_query=source_query,
+        source_country=(source_country or "").strip().lower(),
     )
     return posting.model_dump()

@@ -1,5 +1,5 @@
 """Pydantic models: the shapes the LLM must return, and the normalised posting."""
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -70,3 +70,67 @@ class JobPosting(BaseModel):
     created: str = ""
     url: str = ""
     source_query: str = ""
+    # Country code of the Adzuna request that returned this posting (set from the request itself,
+    # never guessed from the job's location text). Empty = unknown.
+    source_country: str = ""
+
+
+# ----------------------------------------------------------------------------- salary analysis
+class SalaryCounts(BaseModel):
+    """Every relevant posting lands in exactly one bucket, so these add up to `relevant_postings`."""
+
+    relevant_postings: int = 0
+    eligible: int = 0  # non-predicted, complete, valid range: the ONLY postings used in the statistics
+    predicted: int = 0  # Adzuna-predicted salary (reported separately, never in the statistics)
+    no_salary: int = 0  # neither salary_min nor salary_max present
+    incomplete: int = 0  # non-predicted, only one end of the range present
+    invalid: int = 0  # non-predicted, an end is non-numeric, not finite or not positive
+    reversed: int = 0  # non-predicted, salary_min greater than salary_max
+    unknown_predicted_flag: int = 0  # has a salary but salary_is_predicted is missing/unreadable
+    other_country: int = 0  # requested from a different country than the one analysed
+    country_unknown: int = 0  # no source_country recorded
+    other_country_breakdown: dict[str, int] = Field(default_factory=dict)
+
+
+class SalaryStats(BaseModel):
+    """Statistics over the midpoint (min+max)/2 of each ELIGIBLE posting. Never includes predicted values."""
+
+    n: int
+    median: float
+    p25: float
+    p75: float
+    observed_min: float  # lowest raw salary_min among eligible postings
+    observed_max: float  # highest raw salary_max among eligible postings
+    method: str
+
+
+class PredictedSalarySummary(BaseModel):
+    """Adzuna-PREDICTED salaries. Counts and observed raw range only: no median, no percentiles."""
+
+    label: str = (
+        "Adzuna-predicted estimates. They are not advertised pay and are excluded from the statistics."
+    )
+    count: int = 0
+    valid_range_count: int = 0
+    observed_min: Optional[float] = None
+    observed_max: Optional[float] = None
+
+
+class SalaryAnalysis(BaseModel):
+    """Deterministic salary analysis of the relevant postings of ONE country. No LLM is involved."""
+
+    status: Literal["available", "insufficient_sample", "no_salary_data", "currency_unknown"]
+    reason: str
+    country: str
+    currency: Optional[str] = None  # ISO 4217 code, or None when no documented currency is known
+    currency_source: str = ""
+    period: str = "annual"
+    units_assumption: str = ""
+    units_inspected: bool = False  # True only for countries whose listings were manually inspected
+    min_records: int = 5
+    counts: SalaryCounts = Field(default_factory=SalaryCounts)
+    coverage_pct: Optional[float] = None  # eligible / relevant postings * 100
+    stats: Optional[SalaryStats] = None
+    predicted: PredictedSalarySummary = Field(default_factory=PredictedSalarySummary)
+    ids_by_bucket: dict[str, list[str]] = Field(default_factory=dict)
+    notes: list[str] = Field(default_factory=list)

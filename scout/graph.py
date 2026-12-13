@@ -30,6 +30,7 @@ def build_graph(llm: Any = None, search_tool: Any = None, checkpointer: Any = No
     g.add_node("fetch", nodes.fetch)
     g.add_node("filter_relevance", nodes.filter_relevance)  # Day 2: keep only postings that fit the role
     g.add_node("broaden", nodes.broaden)
+    g.add_node("analyse_salary", nodes.analyse_salary)  # Day 2 step 2: deterministic, no LLM
     g.add_node("preview", nodes.preview)  # Day 2: replaced by analyse -> write_brief
     g.add_node("failed", nodes.failed)
 
@@ -42,8 +43,9 @@ def build_graph(llm: Any = None, search_tool: Any = None, checkpointer: Any = No
     g.add_conditional_edges("plan", route.after_plan, {"fetch": "fetch", "failed": "failed"})
     g.add_edge("fetch", "filter_relevance")
     g.add_conditional_edges(
-        "filter_relevance", route.after_relevance, {"enough": "preview", "broaden": "broaden", "failed": "failed"}
+        "filter_relevance", route.after_relevance, {"enough": "analyse_salary", "broaden": "broaden", "failed": "failed"}
     )
+    g.add_edge("analyse_salary", "preview")
     g.add_edge("broaden", "fetch")
     g.add_edge("preview", END)
     g.add_edge("failed", END)

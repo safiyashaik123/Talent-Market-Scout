@@ -203,3 +203,152 @@ def test_relevance_model_failure_does_not_crash_the_run(monkeypatch):
     result, _ = start(graph, "Data Analyst", "Bangalore")
     assert len(result["relevant_postings"]) == 6  # doubtful postings kept, not silently dropped
     assert any("kept unverified" in n for n in result["run_notes"])
+
+
+# ------------------------------------------------------------------ Day 2, Step 2: salary analysis in the graph
+from scout.schemas import SearchPlan  # noqa: E402
+from tests.fakes import make_posting, ok_postings  # noqa: E402
+
+IN_PLAN = SearchPlan(country_code="in", title_variants=["software engineer"], where="Bangalore",
+                     max_days_old=30, target_postings=50)
+RANGES = [(50000, 70000), (60000, 80000), (70000, 90000), (80000, 100000), (90000, 110000), (100000, 120000)]
+
+
+def salaried_batch(start=0, title="Software Engineer"):
+    """6 non-predicted ranges (midpoints 60k..110k), 3 predicted with huge values, 1 posting without salary."""
+    postings = [make_posting(start + i, title=title, salary_min=lo, salary_max=hi) for i, (lo, hi) in enumerate(RANGES)]
+    postings += [make_posting(start + 10 + j, title=title, salary_min=1_000_000, salary_max=2_000_000, predicted=True)
+                 for j in range(3)]
+    postings.append(make_posting(start + 20, title=title))
+    return postings
+
+
+def run_with_updates(graph, role, location, thread):
+    cfg = {"configurable": {"thread_id": thread}}
+    order = []
+    for update in graph.stream({"role": role, "location": location}, cfg, stream_mode="updates"):
+        order.extend(update.keys())
+    return order, graph.get_state(cfg).values
+
+
+def test_salary_node_sits_between_relevance_and_preview_in_the_graph():
+    graph = build_graph(llm=object(), search_tool=object(), checkpointer=MemorySaver(), settings=make_settings())
+    edges = {(e.source, e.target, e.conditional) for e in graph.get_graph().edges}
+    assert ("filter_relevance", "analyse_salary", True) in edges  # the "enough" branch of the routing decision
+    assert ("analyse_salary", "preview", False) in edges
+    assert not any(s == "filter_relevance" and t == "preview" for s, t, _ in edges)
+    assert ("filter_relevance", "broaden", True) in edges and ("filter_relevance", "failed", True) in edges
+
+
+def test_salary_analysis_runs_once_after_relevance_and_before_preview():
+    tool, _ = make_fake_search_tool(lambda n, a: ok_postings(salaried_batch()))
+    graph = build_graph(llm=FakeLLM(clear_check, plan=IN_PLAN), search_tool=tool, checkpointer=MemorySaver(),
+                        settings=make_settings())
+    order, values = run_with_updates(graph, "Data Analyst", "Bangalore", "s1")
+    assert order.index("filter_relevance") < order.index("analyse_salary") < order.index("preview")
+    assert order.count("analyse_salary") == 1 and order[-1] == "preview"
+
+    sa = values["salary_analysis"]
+    assert (sa["status"], sa["country"], sa["currency"]) == ("available", "in", "INR")
+    assert sa["stats"]["n"] == 6 and sa["stats"]["median"] == 85000
+    assert (sa["stats"]["p25"], sa["stats"]["p75"]) == (72500, 97500)  # predicted 1M-2M values did not move these
+    assert (sa["counts"]["relevant_postings"], sa["counts"]["eligible"], sa["counts"]["predicted"],
+            sa["counts"]["no_salary"]) == (10, 6, 3, 1)
+    assert (sa["predicted"]["valid_range_count"], sa["predicted"]["observed_min"],
+            sa["predicted"]["observed_max"]) == (3, 1_000_000, 2_000_000)
+
+    report = values["report_markdown"]
+    assert "## Salary analysis" in report and "median INR 85,000" in report and "NOT in the figures above" in report
+    lowered = report.lower()  # the "Top employers" heading is fine; claims about disclosure are not
+    assert not any(w in lowered for w in ("employer-stated", "employer-disclosed", "employer disclosed", "employer stated"))
+    assert any(n.startswith("Salary analysis (IN, INR") for n in values["run_notes"])
+
+
+def test_salary_analysis_waits_for_the_broaden_loop_to_finish():
+    tool, calls = make_fake_search_tool(lambda n, a: ok_postings(salaried_batch(start=n * 100)[:3] if n == 1 else
+                                                                 salaried_batch(start=n * 100)[:6]))
+    graph = build_graph(llm=FakeLLM(clear_check, plan=IN_PLAN), search_tool=tool, checkpointer=MemorySaver(),
+                        settings=make_settings())
+    order, values = run_with_updates(graph, "Data Analyst", "Bangalore", "s2")
+    assert order.count("analyse_salary") == 1 and order.index("broaden") < order.index("analyse_salary")
+    assert values["retry_count"] == 1
+    assert values["salary_analysis"]["counts"]["relevant_postings"] == len(values["relevant_postings"]) == 9
+
+
+def test_irrelevant_postings_are_not_in_the_salary_analysis_but_stay_in_the_originals():
+    batch = salaried_batch() + [make_posting(500 + i, title="Pastry Chef", salary_min=900_000, salary_max=990_000)
+                                for i in range(4)]
+    tool, _ = make_fake_search_tool(lambda n, a: ok_postings(batch))
+    graph = build_graph(llm=FakeLLM(clear_check, plan=IN_PLAN), search_tool=tool, checkpointer=MemorySaver(),
+                        settings=make_settings())
+    _, values = run_with_updates(graph, "Data Analyst", "Bangalore", "s3")
+    sa = values["salary_analysis"]
+    assert sa["counts"]["relevant_postings"] == 10 and sa["stats"]["median"] == 85000  # chefs excluded by Step 1
+    assert len(values["postings"]) == 14 and len(values["exclusions"]) == 4
+    chefs = [p for p in values["postings"] if p["title"] == "Pastry Chef"]
+    assert all((p["salary_min"], p["salary_max"]) == (900_000, 990_000) for p in chefs)  # originals untouched
+
+
+def test_original_salary_fields_survive_the_whole_run():
+    batch = salaried_batch() + [make_posting(600, salary_min=5, salary_max=3), make_posting(601, salary_min=-1, salary_max=9)]
+    expected = {p["id"]: (p["salary_min"], p["salary_max"], p["salary_is_predicted"]) for p in batch}
+    tool, _ = make_fake_search_tool(lambda n, a: ok_postings(batch))
+    graph = build_graph(llm=FakeLLM(clear_check, plan=IN_PLAN), search_tool=tool, checkpointer=MemorySaver(),
+                        settings=make_settings())
+    _, values = run_with_updates(graph, "Data Analyst", "Bangalore", "s4")
+    for key in ("postings", "relevant_postings"):
+        got = {p["id"]: (p["salary_min"], p["salary_max"], p["salary_is_predicted"]) for p in values[key]}
+        assert got == expected  # nothing normalised, annualised, rounded, dropped or "fixed"
+    assert values["salary_analysis"]["counts"]["reversed"] == 1 and values["salary_analysis"]["counts"]["invalid"] == 1
+
+
+def test_postings_from_another_country_are_not_pooled_in_the_graph():
+    foreign = [make_posting(700 + i, salary_min=100, salary_max=200, source_country="us") for i in range(5)]
+    tool, _ = make_fake_search_tool(lambda n, a: ok_postings(salaried_batch() + foreign))
+    graph = build_graph(llm=FakeLLM(clear_check, plan=IN_PLAN), search_tool=tool, checkpointer=MemorySaver(),
+                        settings=make_settings())
+    _, values = run_with_updates(graph, "Data Analyst", "Bangalore", "s5")
+    sa = values["salary_analysis"]
+    assert sa["currency"] == "INR" and sa["stats"]["median"] == 85000  # the five 100-200 "USD" postings had no effect
+    assert sa["counts"]["other_country"] == 5 and sa["counts"]["other_country_breakdown"] == {"us": 5}
+
+
+def test_country_in_the_analysis_follows_the_request_not_a_fixed_default():
+    gb_plan = SearchPlan(country_code="gb", title_variants=["software engineer"], where="London")
+    tool, calls = make_fake_search_tool(lambda n, a: ok_postings(salaried_batch()))
+    graph = build_graph(llm=FakeLLM(clear_check, plan=gb_plan), search_tool=tool, checkpointer=MemorySaver(),
+                        settings=make_settings())
+    _, values = run_with_updates(graph, "Data Analyst", "London", "s6")
+    sa = values["salary_analysis"]
+    assert calls[0]["country"] == "gb" and (sa["country"], sa["currency"]) == ("gb", "GBP")
+    assert sa["units_inspected"] is False and any("not manually inspected" in n for n in sa["notes"])
+
+
+def test_too_few_salaries_in_the_graph_give_no_statistics():
+    batch = [make_posting(i, salary_min=lo, salary_max=hi) for i, (lo, hi) in enumerate(RANGES[:4])] + \
+            [make_posting(50 + i) for i in range(4)]  # 4 eligible, 4 without salary: enough postings, too few salaries
+    tool, _ = make_fake_search_tool(lambda n, a: ok_postings(batch))
+    graph = build_graph(llm=FakeLLM(clear_check, plan=IN_PLAN), search_tool=tool, checkpointer=MemorySaver(),
+                        settings=make_settings())
+    _, values = run_with_updates(graph, "Data Analyst", "Bangalore", "s7")
+    sa = values["salary_analysis"]
+    assert sa["status"] == "insufficient_sample" and sa["stats"] is None
+    assert "median" not in values["report_markdown"]
+
+
+def test_failed_runs_have_no_salary_analysis():
+    tool, _ = make_fake_search_tool(lambda n, a: empty())
+    graph = build_graph(llm=FakeLLM(clear_check, plan=IN_PLAN), search_tool=tool, checkpointer=MemorySaver(),
+                        settings=make_settings())
+    result, _ = start(graph, "Data Analyst", "Bangalore")
+    assert "salary_analysis" not in result and "Could not produce a market brief" in result["report_markdown"]
+
+
+def test_salary_analysis_works_after_a_clarification_pause():
+    tool, _ = make_fake_search_tool(lambda n, a: ok_postings(salaried_batch()))
+    graph = build_graph(llm=FakeLLM(engineer_check, plan=IN_PLAN), search_tool=tool, checkpointer=MemorySaver(),
+                        settings=make_settings())
+    paused, cfg = start(graph, "Engineer", "Texas")
+    assert "__interrupt__" in paused and "salary_analysis" not in paused  # nothing analysed while waiting
+    final = graph.invoke(Command(resume="Software engineer"), cfg)
+    assert final["salary_analysis"]["status"] == "available" and final["salary_analysis"]["stats"]["median"] == 85000

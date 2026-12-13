@@ -96,12 +96,14 @@ def verdicts_for(is_relevant: Callable[[str], bool], reason: str = "fake reason"
     return respond
 
 
-def make_posting(i: int, title="Software Engineer", company=None, description="python sql") -> dict[str, Any]:
+def make_posting(i: int, title="Software Engineer", company=None, description="python sql",
+                 salary_min=None, salary_max=None, predicted=False, source_country="") -> dict[str, Any]:
     return {
         "id": f"id{i}", "title": title, "company": company or f"Company {i % 4}", "location": f"City {i}",
-        "description": description, "salary_min": None, "salary_max": None, "salary_is_predicted": False,
+        "description": description, "salary_min": salary_min, "salary_max": salary_max,
+        "salary_is_predicted": predicted,
         "contract_type": "", "contract_time": "", "category": "", "created": "2026-12-01T00:00:00Z",
-        "url": "", "source_query": title,
+        "url": "", "source_query": title, "source_country": source_country,
     }
 
 
@@ -114,7 +116,13 @@ def make_fake_search_tool(handler: Callable[[int, dict], dict]):
                     results_per_page: int = 50, pages: int = 1) -> dict:
         """Fake jobs search."""
         calls.append({"country": country, "what": what, "where": where, "max_days_old": max_days_old})
-        return handler(len(calls), calls[-1])
+        out = handler(len(calls), calls[-1])
+        # Like the real tool, stamp each posting with the country of the request that returned it.
+        # A posting that already carries a country (set by a test) is left alone.
+        for posting in out.get("postings", []):
+            if not posting.get("source_country"):
+                posting["source_country"] = country.strip().lower()
+        return out
 
     return search_jobs, calls
 
@@ -128,6 +136,12 @@ def ok_titles(titles: list[str], start: int = 0) -> dict:
     """A tool result whose postings have the given titles (ids start+0, start+1, ...)."""
     return {"postings": [make_posting(start + i, title=t) for i, t in enumerate(titles)],
             "total_count": len(titles), "pages_fetched": 1, "error": None, "error_type": None}
+
+
+def ok_postings(postings: list[dict[str, Any]]) -> dict:
+    """A tool result carrying exactly these postings."""
+    return {"postings": postings, "total_count": len(postings), "pages_fetched": 1,
+            "error": None, "error_type": None}
 
 
 def empty() -> dict:

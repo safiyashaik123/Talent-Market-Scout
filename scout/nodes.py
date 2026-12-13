@@ -15,9 +15,13 @@ from .dedupe import dedupe_postings
 from .llm import invoke_structured
 from .prompts import CLARITY_SYSTEM, FETCH_SYSTEM, PLAN_SYSTEM
 from .relevance import RelevanceFilter
+from .salary import analyse_salary as compute_salary_analysis
+from .salary import markdown_section as salary_markdown
+from .salary import summary_line as salary_summary
 from .schemas import ClarityCheck, SearchPlan
 
 MAX_TOOL_CALLS = 3
+MIN_SALARY_RECORDS = 5  # eligible salary ranges required before any statistic is shown
 
 
 def _answer_text(reply: Any) -> str:
@@ -248,6 +252,21 @@ class ScoutNodes:
             "run_notes": result.notes,
         }
 
+    def analyse_salary(self, state: dict) -> dict:
+        """Deterministic salary statistics over the RELEVANT postings. No LLM, no network.
+
+        The country analysed is the one the search plan requested from Adzuna; each posting's own
+        `source_country` (stamped from the request that returned it) must match, so currencies are never
+        pooled. Postings are read, never modified."""
+        country = (state.get("search_plan") or {}).get("country_code", "")
+        analysis = compute_salary_analysis(state.get("relevant_postings", []), country, min_records=MIN_SALARY_RECORDS)
+        return {"salary_analysis": analysis.model_dump(), "run_notes": [salary_summary(analysis)]}
+
+    def _salary_lines(self, state: dict) -> list[str]:
+        if state.get("salary_analysis"):
+            return salary_markdown(state["salary_analysis"])
+        return ["## Salary analysis", "- Not run."]
+
     def broaden(self, state: dict) -> dict:
         """Widen the search (deterministic, so the behaviour is predictable and explainable)."""
         retry = state.get("retry_count", 0) + 1
@@ -288,7 +307,6 @@ class ScoutNodes:
                 ages.append((now - created).days)
             except (KeyError, ValueError, AttributeError):
                 continue
-        disclosed = [p for p in postings if p.get("salary_min") and not p.get("salary_is_predicted")]
         lines = [
             f"# Market snapshot (Day 1 preview): {state.get('resolved_role') or state['role']}, "
             f"{state.get('resolved_location') or state['location']}",
@@ -297,7 +315,8 @@ class ScoutNodes:
             f"({len(state.get('exclusions', []))} excluded, reasons in run notes; "
             f"Adzuna reports about {state.get('total_available', 0)} matches)",
             f"- Median posting age: {statistics.median(ages):.0f} days" if ages else "- Posting age: unavailable",
-            f"- Postings with employer-stated pay: {len(disclosed)} ({len(disclosed) * 100 // max(1, len(postings))}%)",
+            "",
+            *self._salary_lines(state),
             "",
             "## Top employers",
         ]

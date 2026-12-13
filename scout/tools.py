@@ -51,7 +51,9 @@ def make_search_tool(client: AdzunaClient):
             fetched += 1
             results = data.get("results") or []
             total = max(total, int(data.get("count") or 0))
-            postings.extend(normalize_job(r, source_query=what) for r in results)
+            # Country comes from the request that produced these results (client echoes what it sent).
+            request_country = str(data.get("_request_country") or "")
+            postings.extend(normalize_job(r, source_query=what, source_country=request_country) for r in results)
             if len(results) < per_page:  # last page reached
                 break
         return {
