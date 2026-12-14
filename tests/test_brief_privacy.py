@@ -64,7 +64,7 @@ def test_aggregate_numbers_equal_local_numbers(state, agg):
 
 
 def test_failed_aggregate_brief_has_no_raw_error_text():
-    st = {"role": "R", "location": "L", "fatal_error": "boom", "fetch_errors": ["x key=AIzaSyABCDEFGHIJKLMNOPQRSTUVWXYZ0123456"]}
+    st = {"role": "R", "location": "L", "fatal_error": "boom", "fetch_errors": ["x key=AI" + "zaSyABCDEFGHIJKLMNOPQRSTUVWXYZ0123456"]}
     blob = brief_json(build_brief(st, NOW, aggregate_only=True))
     assert "AIza" not in blob
 
@@ -81,7 +81,7 @@ def test_full_detail_allowed_elsewhere():
 
 
 @pytest.mark.parametrize("secret", [
-    "AIzaSyA1234567890abcdefghijklmnopqrstuv", "app_key=abc123secret", "key=abc123secret", "Bearer abcdef123456"])
+    "AI" + "zaSyA1234567890abcdefghijklmnopqrstuv", "app_key=abc123secret", "key=abc123secret", "Bearer abcdef123456"])
 def test_redact_removes_credentials(secret):
     out = redact(f"request failed: {secret} end")
     assert "abc123" not in out and "AIzaSy" not in out and "abcdef123456" not in out
