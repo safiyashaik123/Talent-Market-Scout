@@ -28,6 +28,10 @@ class ScoutState(TypedDict, total=False):
     exclusions: list[dict[str, Any]]  # one record per excluded posting: id, title, company, reason, source
     relevance_verdicts: dict[str, dict[str, Any]]  # borderline title -> model verdict, reused across retry rounds
     salary_analysis: dict[str, Any]  # SalaryAnalysis.model_dump(): deterministic, computed from relevant_postings
+    relevance_stats: dict[str, Any]  # counts from the relevance filter (fetched, relevant, kept_unverified, ...)
+    skill_analysis: dict[str, Any]  # SkillAnalysis.model_dump(): deterministic lower-bound counts
+    demand_analysis: dict[str, Any]  # DemandAnalysis.model_dump(): employers, recency, contract fields
+    confidence_tags: dict[str, dict[str, Any]]  # tag key -> ConfidenceTag.model_dump()
     total_available: int  # how many matches Adzuna says exist (largest seen)
     retry_count: int  # how many times we have broadened the search
     fetch_errors: Annotated[list[str], operator.add]

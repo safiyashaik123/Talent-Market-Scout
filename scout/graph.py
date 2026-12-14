@@ -1,5 +1,6 @@
 """Assembles the StateGraph. Read this file first to understand the whole agent."""
-from typing import Any
+from datetime import datetime
+from typing import Any, Callable
 
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
@@ -13,13 +14,14 @@ from .state import ScoutState
 from .tools import make_search_tool
 
 
-def build_graph(llm: Any = None, search_tool: Any = None, checkpointer: Any = None, settings: Settings | None = None):
+def build_graph(llm: Any = None, search_tool: Any = None, checkpointer: Any = None, settings: Settings | None = None,
+                clock: Callable[[], datetime] | None = None):
     settings = settings or get_settings()
     llm = llm or get_llm(settings)
     if search_tool is None:
         search_tool = make_search_tool(AdzunaClient.from_settings(settings))
 
-    nodes = ScoutNodes(llm, search_tool, settings)
+    nodes = ScoutNodes(llm, search_tool, settings, clock=clock)
     route = Routers(settings)
 
     g = StateGraph(ScoutState)
@@ -31,6 +33,9 @@ def build_graph(llm: Any = None, search_tool: Any = None, checkpointer: Any = No
     g.add_node("filter_relevance", nodes.filter_relevance)  # Day 2: keep only postings that fit the role
     g.add_node("broaden", nodes.broaden)
     g.add_node("analyse_salary", nodes.analyse_salary)  # Day 2 step 2: deterministic, no LLM
+    g.add_node("analyse_skills", nodes.analyse_skills)  # Day 4: deterministic, no LLM
+    g.add_node("analyse_demand", nodes.analyse_demand)  # Day 4: deterministic, no LLM
+    g.add_node("assign_confidence", nodes.assign_confidence)  # Day 4: deterministic, no LLM
     g.add_node("preview", nodes.preview)  # Day 2: replaced by analyse -> write_brief
     g.add_node("failed", nodes.failed)
 
@@ -45,7 +50,10 @@ def build_graph(llm: Any = None, search_tool: Any = None, checkpointer: Any = No
     g.add_conditional_edges(
         "filter_relevance", route.after_relevance, {"enough": "analyse_salary", "broaden": "broaden", "failed": "failed"}
     )
-    g.add_edge("analyse_salary", "preview")
+    g.add_edge("analyse_salary", "analyse_skills")
+    g.add_edge("analyse_skills", "analyse_demand")
+    g.add_edge("analyse_demand", "assign_confidence")
+    g.add_edge("assign_confidence", "preview")
     g.add_edge("broaden", "fetch")
     g.add_edge("preview", END)
     g.add_edge("failed", END)

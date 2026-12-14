@@ -1,17 +1,21 @@
 """Graph nodes. Each node is a small function: read state, do ONE job, return the changed keys."""
 import json
 import math
-import statistics
-from collections import Counter
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Callable
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.types import interrupt
 
 from .adzuna_client import ADZUNA_COUNTRIES
+from .confidence import assign_confidence
+from .confidence import markdown_section as confidence_markdown
+from .confidence import summary_line as confidence_summary
 from .config import Settings
 from .dedupe import dedupe_postings
+from .demand import analyse_demand as compute_demand_analysis
+from .demand import markdown_section as demand_markdown
+from .demand import summary_line as demand_summary
 from .llm import invoke_structured
 from .prompts import CLARITY_SYSTEM, FETCH_SYSTEM, PLAN_SYSTEM
 from .relevance import RelevanceFilter
@@ -19,6 +23,9 @@ from .salary import analyse_salary as compute_salary_analysis
 from .salary import markdown_section as salary_markdown
 from .salary import summary_line as salary_summary
 from .schemas import ClarityCheck, SearchPlan
+from .skills import analyse_skills as compute_skill_analysis
+from .skills import markdown_section as skills_markdown
+from .skills import summary_line as skills_summary
 
 MAX_TOOL_CALLS = 3
 MIN_SALARY_RECORDS = 5  # eligible salary ranges required before any statistic is shown
@@ -47,10 +54,13 @@ def _clarification_text(state: dict) -> str:
 
 
 class ScoutNodes:
-    def __init__(self, llm: Any, search_tool: Any, settings: Settings):
+    def __init__(self, llm: Any, search_tool: Any, settings: Settings,
+                 clock: Callable[[], datetime] | None = None):
         self.llm = llm
         self.search_tool = search_tool
         self.settings = settings
+        # Injected so tests (and reruns) get reproducible recency figures; the default is the real clock.
+        self.clock = clock or (lambda: datetime.now(timezone.utc))
 
     # ---------------------------------------------------------------- Step 1
     def intake(self, state: dict) -> dict:
@@ -249,6 +259,7 @@ class ScoutNodes:
             "relevant_postings": result.relevant,
             "exclusions": result.exclusions,
             "relevance_verdicts": result.verdicts,
+            "relevance_stats": result.stats,  # kept for the confidence tags (share of unverified postings)
             "run_notes": result.notes,
         }
 
@@ -266,6 +277,34 @@ class ScoutNodes:
         if state.get("salary_analysis"):
             return salary_markdown(state["salary_analysis"])
         return ["## Salary analysis", "- Not run."]
+
+    def analyse_skills(self, state: dict) -> dict:
+        """Deterministic skill demand over the RELEVANT postings of this run only. No LLM, no network."""
+        analysis = compute_skill_analysis(state.get("relevant_postings", []))
+        return {"skill_analysis": analysis.model_dump(), "run_notes": [skills_summary(analysis)]}
+
+    def analyse_demand(self, state: dict) -> dict:
+        """Deterministic employer / recency / contract picture of the RELEVANT postings. No LLM, no network."""
+        analysis = compute_demand_analysis(
+            state.get("relevant_postings", []),
+            self.clock(),
+            fetched_postings=len(state.get("postings", [])),
+            total_available=state.get("total_available") or None,
+            max_days_old=(state.get("search_plan") or {}).get("max_days_old"),
+        )
+        return {"demand_analysis": analysis.model_dump(), "run_notes": [demand_summary(analysis)]}
+
+    def assign_confidence(self, state: dict) -> dict:
+        """Deterministic Low/Medium/High tags from sample size and evidence quality. No LLM."""
+        tags = assign_confidence(
+            relevant=len(state.get("relevant_postings", [])),
+            min_postings=self.settings.min_postings,
+            relevance_stats=state.get("relevance_stats"),
+            demand=state.get("demand_analysis"),
+            salary=state.get("salary_analysis"),
+            skills=state.get("skill_analysis"),
+        )
+        return {"confidence_tags": tags, "run_notes": [confidence_summary(tags)]}
 
     def broaden(self, state: dict) -> dict:
         """Widen the search (deterministic, so the behaviour is predictable and explainable)."""
@@ -296,31 +335,25 @@ class ScoutNodes:
                 f"Only {len(postings)} relevant postings found (target minimum {self.settings.min_postings}); "
                 "treat all findings as directional."
             )
-        employers = Counter(p["company"] for p in postings if p.get("company"))
-        ages = []
-        now = datetime.now(timezone.utc)
-        for p in postings:
-            try:
-                created = datetime.fromisoformat(p["created"].replace("Z", "+00:00"))
-                if created.tzinfo is None:
-                    created = created.replace(tzinfo=timezone.utc)
-                ages.append((now - created).days)
-            except (KeyError, ValueError, AttributeError):
-                continue
+        tags = state.get("confidence_tags") or {}
         lines = [
-            f"# Market snapshot (Day 1 preview): {state.get('resolved_role') or state['role']}, "
+            f"# Market snapshot (Day 4 analysis): {state.get('resolved_role') or state['role']}, "
             f"{state.get('resolved_location') or state['location']}",
             "",
             f"- Unique postings fetched: {len(fetched)}; relevant to the requested role: **{len(postings)}** "
             f"({len(state.get('exclusions', []))} excluded, reasons in run notes; "
             f"Adzuna reports about {state.get('total_available', 0)} matches)",
-            f"- Median posting age: {statistics.median(ages):.0f} days" if ages else "- Posting age: unavailable",
             "",
-            *self._salary_lines(state),
+            *(demand_markdown(state["demand_analysis"], tags) if state.get("demand_analysis")
+              else ["## Market demand", "- Not run."]),
             "",
-            "## Top employers",
+            *self._salary_lines(state),  # unchanged: the salary section carries no extra lines
+            "",
+            *(skills_markdown(state["skill_analysis"], tags) if state.get("skill_analysis")
+              else ["## Skills in demand", "- Not run."]),
+            "",
+            *(confidence_markdown(tags) if tags else ["## Confidence", "- Not run."]),
         ]
-        lines += [f"- {name}: {n}" for name, n in employers.most_common(5)] or ["- none found"]
         lines += ["", "## Sample titles"]
         lines += [f"- {p['title']} ({p['company'] or 'unknown'})" for p in postings[:5]] or ["- none"]
         lines += ["", "## Run notes"] + [f"- {n}" for n in state.get("run_notes", []) + notes]

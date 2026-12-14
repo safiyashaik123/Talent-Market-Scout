@@ -1,0 +1,343 @@
+{
+  "gb": {
+    "country": "gb",
+    "counts": {
+      "country_unknown": 1,
+      "eligible": 1,
+      "incomplete": 0,
+      "invalid": 0,
+      "no_salary": 0,
+      "other_country": 23,
+      "other_country_breakdown": {
+        "in": 17,
+        "us": 6
+      },
+      "predicted": 0,
+      "relevant_postings": 25,
+      "reversed": 0,
+      "unknown_predicted_flag": 0
+    },
+    "coverage_pct": 4.0,
+    "currency": "GBP",
+    "currency_source": "ISO 4217 currency of the country (Unicode CLDR territory data). Adzuna reporting in this local currency is an assumption.",
+    "ids_by_bucket": {
+      "country_unknown": [
+        "id24"
+      ],
+      "eligible": [
+        "id23"
+      ],
+      "incomplete": [],
+      "invalid": [],
+      "no_salary": [],
+      "other_country": [
+        "id1",
+        "id2",
+        "id3",
+        "id4",
+        "id5",
+        "id6",
+        "id7",
+        "id8",
+        "id9",
+        "id10",
+        "id11",
+        "id12",
+        "id13",
+        "id14",
+        "id15",
+        "id16",
+        "id900",
+        "id17",
+        "id18",
+        "id19",
+        "id20",
+        "id21",
+        "id22"
+      ],
+      "predicted": [],
+      "reversed": [],
+      "unknown_predicted_flag": []
+    },
+    "min_records": 5,
+    "notes": [
+      "Salary units were not manually inspected for country 'gb' (inspected: in, us); treat these figures with extra caution.",
+      "23 posting(s) from other countries were not analysed or pooled.",
+      "1 posting(s) had no recorded request country and were excluded."
+    ],
+    "period": "annual",
+    "predicted": {
+      "count": 0,
+      "label": "Adzuna-predicted estimates. They are not advertised pay and are excluded from the statistics.",
+      "observed_max": null,
+      "observed_min": null,
+      "valid_range_count": 0
+    },
+    "reason": "Only 1 relevant posting(s) have a valid, non-predicted salary range; at least 5 are needed before statistics are shown.",
+    "stats": null,
+    "status": "insufficient_sample",
+    "units_assumption": "Assumption: Adzuna salary_min and salary_max are treated as ANNUAL amounts in the country's local currency. This is not verified for every posting, and the Adzuna documentation reviewed does not state the period or currency of these fields. It rests on 5 manually inspected listings (India and the US): INR 10,000-20,000 per month appeared in the API as 120,000-240,000, and $95-$101.05 per hour as 197,600-210,184 (two listings showed a conversion, two were already annual, one gave no period). No conversion is applied here.",
+    "units_inspected": false
+  },
+  "in": {
+    "country": "in",
+    "counts": {
+      "country_unknown": 1,
+      "eligible": 7,
+      "incomplete": 2,
+      "invalid": 2,
+      "no_salary": 1,
+      "other_country": 7,
+      "other_country_breakdown": {
+        "gb": 1,
+        "us": 6
+      },
+      "predicted": 3,
+      "relevant_postings": 25,
+      "reversed": 1,
+      "unknown_predicted_flag": 1
+    },
+    "coverage_pct": 28.0,
+    "currency": "INR",
+    "currency_source": "ISO 4217 currency of the country (Unicode CLDR territory data). Adzuna reporting in this local currency is an assumption.",
+    "ids_by_bucket": {
+      "country_unknown": [
+        "id24"
+      ],
+      "eligible": [
+        "id1",
+        "id2",
+        "id3",
+        "id4",
+        "id5",
+        "id6",
+        "id7"
+      ],
+      "incomplete": [
+        "id12",
+        "id13"
+      ],
+      "invalid": [
+        "id14",
+        "id15"
+      ],
+      "no_salary": [
+        "id11"
+      ],
+      "other_country": [
+        "id17",
+        "id18",
+        "id19",
+        "id20",
+        "id21",
+        "id22",
+        "id23"
+      ],
+      "predicted": [
+        "id8",
+        "id9",
+        "id10"
+      ],
+      "reversed": [
+        "id16"
+      ],
+      "unknown_predicted_flag": [
+        "id900"
+      ]
+    },
+    "min_records": 5,
+    "notes": [
+      "7 posting(s) from other countries were not analysed or pooled.",
+      "1 posting(s) had no recorded request country and were excluded.",
+      "1 posting(s) had a salary but no readable predicted flag and were excluded."
+    ],
+    "period": "annual",
+    "predicted": {
+      "count": 3,
+      "label": "Adzuna-predicted estimates. They are not advertised pay and are excluded from the statistics.",
+      "observed_max": 2000000.0,
+      "observed_min": 700000.0,
+      "valid_range_count": 3
+    },
+    "reason": "7 of 25 relevant postings have a valid, non-predicted salary range.",
+    "stats": {
+      "median": 80000.0,
+      "method": "Midpoint (salary_min + salary_max) / 2 per eligible posting; median; 25th and 75th percentiles by linear interpolation (Python statistics.quantiles, method='inclusive').",
+      "n": 7,
+      "observed_max": 120000.0,
+      "observed_min": 50000.0,
+      "p25": 70000.0,
+      "p75": 95000.0
+    },
+    "status": "available",
+    "units_assumption": "Assumption: Adzuna salary_min and salary_max are treated as ANNUAL amounts in the country's local currency. This is not verified for every posting, and the Adzuna documentation reviewed does not state the period or currency of these fields. It rests on 5 manually inspected listings (India and the US): INR 10,000-20,000 per month appeared in the API as 120,000-240,000, and $95-$101.05 per hour as 197,600-210,184 (two listings showed a conversion, two were already annual, one gave no period). No conversion is applied here.",
+    "units_inspected": true
+  },
+  "us": {
+    "country": "us",
+    "counts": {
+      "country_unknown": 1,
+      "eligible": 5,
+      "incomplete": 0,
+      "invalid": 0,
+      "no_salary": 0,
+      "other_country": 18,
+      "other_country_breakdown": {
+        "gb": 1,
+        "in": 17
+      },
+      "predicted": 1,
+      "relevant_postings": 25,
+      "reversed": 0,
+      "unknown_predicted_flag": 0
+    },
+    "coverage_pct": 20.0,
+    "currency": "USD",
+    "currency_source": "ISO 4217 currency of the country (Unicode CLDR territory data). Adzuna reporting in this local currency is an assumption.",
+    "ids_by_bucket": {
+      "country_unknown": [
+        "id24"
+      ],
+      "eligible": [
+        "id17",
+        "id18",
+        "id19",
+        "id20",
+        "id21"
+      ],
+      "incomplete": [],
+      "invalid": [],
+      "no_salary": [],
+      "other_country": [
+        "id1",
+        "id2",
+        "id3",
+        "id4",
+        "id5",
+        "id6",
+        "id7",
+        "id8",
+        "id9",
+        "id10",
+        "id11",
+        "id12",
+        "id13",
+        "id14",
+        "id15",
+        "id16",
+        "id900",
+        "id23"
+      ],
+      "predicted": [
+        "id22"
+      ],
+      "reversed": [],
+      "unknown_predicted_flag": []
+    },
+    "min_records": 5,
+    "notes": [
+      "18 posting(s) from other countries were not analysed or pooled.",
+      "1 posting(s) had no recorded request country and were excluded."
+    ],
+    "period": "annual",
+    "predicted": {
+      "count": 1,
+      "label": "Adzuna-predicted estimates. They are not advertised pay and are excluded from the statistics.",
+      "observed_max": 250000.0,
+      "observed_min": 150000.0,
+      "valid_range_count": 1
+    },
+    "reason": "5 of 25 relevant postings have a valid, non-predicted salary range.",
+    "stats": {
+      "median": 95000.0,
+      "method": "Midpoint (salary_min + salary_max) / 2 per eligible posting; median; 25th and 75th percentiles by linear interpolation (Python statistics.quantiles, method='inclusive').",
+      "n": 5,
+      "observed_max": 130000.0,
+      "observed_min": 60000.0,
+      "p25": 85000.0,
+      "p75": 105000.0
+    },
+    "status": "available",
+    "units_assumption": "Assumption: Adzuna salary_min and salary_max are treated as ANNUAL amounts in the country's local currency. This is not verified for every posting, and the Adzuna documentation reviewed does not state the period or currency of these fields. It rests on 5 manually inspected listings (India and the US): INR 10,000-20,000 per month appeared in the API as 120,000-240,000, and $95-$101.05 per hour as 197,600-210,184 (two listings showed a conversion, two were already annual, one gave no period). No conversion is applied here.",
+    "units_inspected": true
+  },
+  "xx": {
+    "country": "xx",
+    "counts": {
+      "country_unknown": 1,
+      "eligible": 0,
+      "incomplete": 0,
+      "invalid": 0,
+      "no_salary": 0,
+      "other_country": 24,
+      "other_country_breakdown": {
+        "gb": 1,
+        "in": 17,
+        "us": 6
+      },
+      "predicted": 0,
+      "relevant_postings": 25,
+      "reversed": 0,
+      "unknown_predicted_flag": 0
+    },
+    "coverage_pct": 0.0,
+    "currency": null,
+    "currency_source": "",
+    "ids_by_bucket": {
+      "country_unknown": [
+        "id24"
+      ],
+      "eligible": [],
+      "incomplete": [],
+      "invalid": [],
+      "no_salary": [],
+      "other_country": [
+        "id1",
+        "id2",
+        "id3",
+        "id4",
+        "id5",
+        "id6",
+        "id7",
+        "id8",
+        "id9",
+        "id10",
+        "id11",
+        "id12",
+        "id13",
+        "id14",
+        "id15",
+        "id16",
+        "id900",
+        "id17",
+        "id18",
+        "id19",
+        "id20",
+        "id21",
+        "id22",
+        "id23"
+      ],
+      "predicted": [],
+      "reversed": [],
+      "unknown_predicted_flag": []
+    },
+    "min_records": 5,
+    "notes": [
+      "24 posting(s) from other countries were not analysed or pooled.",
+      "1 posting(s) had no recorded request country and were excluded."
+    ],
+    "period": "annual",
+    "predicted": {
+      "count": 0,
+      "label": "Adzuna-predicted estimates. They are not advertised pay and are excluded from the statistics.",
+      "observed_max": null,
+      "observed_min": null,
+      "valid_range_count": 0
+    },
+    "reason": "No documented currency for country 'xx'. Salary figures are withheld because they could not be labelled.",
+    "stats": null,
+    "status": "currency_unknown",
+    "units_assumption": "Assumption: Adzuna salary_min and salary_max are treated as ANNUAL amounts in the country's local currency. This is not verified for every posting, and the Adzuna documentation reviewed does not state the period or currency of these fields. It rests on 5 manually inspected listings (India and the US): INR 10,000-20,000 per month appeared in the API as 120,000-240,000, and $95-$101.05 per hour as 197,600-210,184 (two listings showed a conversion, two were already annual, one gave no period). No conversion is applied here.",
+    "units_inspected": false
+  }
+}

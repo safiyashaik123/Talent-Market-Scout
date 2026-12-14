@@ -1,0 +1,95 @@
+{
+  "report_salary_section": "## Salary analysis\n- Status: **available**. 8 of 24 relevant postings have a valid, non-predicted salary range.\n- Coverage: 33.3% of relevant postings have a usable non-predicted salary range.\n- Currency and period: INR, annual (assumed).\n- Midpoint salary, non-predicted postings only (n=8): median INR 75,000; middle 50% (25th to 75th percentile) INR 67,500 to 92,500.\n- Raw advertised ranges in this sample span INR 30,000 to INR 120,000.\n- Adzuna-predicted salaries, reported separately and NOT in the figures above: 3 posting(s); 3 with a valid range, observed range INR 700,000 to INR 2,000,000. These are estimates, not advertised pay.\n- Not used in the statistics: 1 no salary, 2 incomplete range, 2 invalid values, 1 reversed range.\n- 7 posting(s) from other countries were not analysed or pooled.\n- Method: Midpoint (salary_min + salary_max) / 2 per eligible posting; median; 25th and 75th percentiles by linear interpolation (Python statistics.quantiles, method='inclusive').\n- Assumption: Adzuna salary_min and salary_max are treated as ANNUAL amounts in the country's local currency. This is not verified for every posting, and the Adzuna documentation reviewed does not state the period or currency of these fields. It rests on 5 manually inspected listings (India and the US): INR 10,000-20,000 per month appeared in the API as 120,000-240,000, and $95-$101.05 per hour as 197,600-210,184 (two listings showed a conversion, two were already annual, one gave no period). No conversion is applied here.\n",
+  "salary_analysis": {
+    "country": "in",
+    "counts": {
+      "country_unknown": 0,
+      "eligible": 8,
+      "incomplete": 2,
+      "invalid": 2,
+      "no_salary": 1,
+      "other_country": 7,
+      "other_country_breakdown": {
+        "gb": 1,
+        "us": 6
+      },
+      "predicted": 3,
+      "relevant_postings": 24,
+      "reversed": 1,
+      "unknown_predicted_flag": 0
+    },
+    "coverage_pct": 33.3,
+    "currency": "INR",
+    "currency_source": "ISO 4217 currency of the country (Unicode CLDR territory data). Adzuna reporting in this local currency is an assumption.",
+    "ids_by_bucket": {
+      "country_unknown": [],
+      "eligible": [
+        "id1",
+        "id2",
+        "id3",
+        "id4",
+        "id5",
+        "id6",
+        "id7",
+        "id24"
+      ],
+      "incomplete": [
+        "id12",
+        "id13"
+      ],
+      "invalid": [
+        "id14",
+        "id15"
+      ],
+      "no_salary": [
+        "id11"
+      ],
+      "other_country": [
+        "id17",
+        "id18",
+        "id19",
+        "id20",
+        "id21",
+        "id22",
+        "id23"
+      ],
+      "predicted": [
+        "id8",
+        "id9",
+        "id10"
+      ],
+      "reversed": [
+        "id16"
+      ],
+      "unknown_predicted_flag": []
+    },
+    "min_records": 5,
+    "notes": [
+      "7 posting(s) from other countries were not analysed or pooled."
+    ],
+    "period": "annual",
+    "predicted": {
+      "count": 3,
+      "label": "Adzuna-predicted estimates. They are not advertised pay and are excluded from the statistics.",
+      "observed_max": 2000000.0,
+      "observed_min": 700000.0,
+      "valid_range_count": 3
+    },
+    "reason": "8 of 24 relevant postings have a valid, non-predicted salary range.",
+    "stats": {
+      "median": 75000.0,
+      "method": "Midpoint (salary_min + salary_max) / 2 per eligible posting; median; 25th and 75th percentiles by linear interpolation (Python statistics.quantiles, method='inclusive').",
+      "n": 8,
+      "observed_max": 120000.0,
+      "observed_min": 30000.0,
+      "p25": 67500.0,
+      "p75": 92500.0
+    },
+    "status": "available",
+    "units_assumption": "Assumption: Adzuna salary_min and salary_max are treated as ANNUAL amounts in the country's local currency. This is not verified for every posting, and the Adzuna documentation reviewed does not state the period or currency of these fields. It rests on 5 manually inspected listings (India and the US): INR 10,000-20,000 per month appeared in the API as 120,000-240,000, and $95-$101.05 per hour as 197,600-210,184 (two listings showed a conversion, two were already annual, one gave no period). No conversion is applied here.",
+    "units_inspected": true
+  },
+  "salary_run_note": [
+    "Salary analysis (IN, INR, annual assumed): status=available; 8 of 24 relevant postings eligible; 3 predicted salaries reported separately."
+  ]
+}

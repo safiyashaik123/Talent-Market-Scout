@@ -235,7 +235,12 @@ def test_salary_node_sits_between_relevance_and_preview_in_the_graph():
     graph = build_graph(llm=object(), search_tool=object(), checkpointer=MemorySaver(), settings=make_settings())
     edges = {(e.source, e.target, e.conditional) for e in graph.get_graph().edges}
     assert ("filter_relevance", "analyse_salary", True) in edges  # the "enough" branch of the routing decision
-    assert ("analyse_salary", "preview", False) in edges
+    # Day 4 inserted three deterministic nodes between the salary analysis and the preview.
+    assert ("analyse_salary", "analyse_skills", False) in edges
+    assert ("analyse_skills", "analyse_demand", False) in edges
+    assert ("analyse_demand", "assign_confidence", False) in edges
+    assert ("assign_confidence", "preview", False) in edges
+    assert not any(s == "analyse_salary" and t == "preview" for s, t, _ in edges)
     assert not any(s == "filter_relevance" and t == "preview" for s, t, _ in edges)
     assert ("filter_relevance", "broaden", True) in edges and ("filter_relevance", "failed", True) in edges
 
