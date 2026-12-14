@@ -38,5 +38,9 @@ class ScoutState(TypedDict, total=False):
 
     # --- Control / output ---
     fatal_error: str  # set when the run cannot continue honestly
-    report_markdown: str  # Day 1: preview. Day 2: the full brief.
+    report_markdown: str  # the analysis report built by `preview` (unchanged since Day 4)
+    aggregate_only: bool  # input flag: write the brief without any listing-level detail (for public samples)
+    brief: dict[str, Any]  # Day 5: MarketBrief.model_dump(): the structured brief
+    brief_markdown: str  # Day 5: the same brief as readable Markdown
+    brief_error: str  # set only if building the brief failed; the analysis report is still available
     run_notes: Annotated[list[str], operator.add]  # audit trail shown in the brief

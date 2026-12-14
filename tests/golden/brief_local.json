@@ -1,0 +1,1658 @@
+{
+  "schema_version": "1",
+  "status": "ok",
+  "detail_level": "local_full",
+  "generated_at": "2026-12-14T09:00:00Z",
+  "request": {
+    "role": "Data Analyst",
+    "location": "Bangalore",
+    "details": "",
+    "resolved_role": "Data Analyst",
+    "resolved_location": "Bangalore, India",
+    "country": "in",
+    "title_variants": [
+      "data analyst"
+    ],
+    "max_days_old": 30
+  },
+  "summary": "For Data Analyst in Bangalore, India, 63 relevant Adzuna postings were analysed from 5 distinct employers. Advertised pay (non-predicted, 30 postings) has a middle 50% of INR 564,500 to INR 593,500 per year (annual assumed). Hiring outlook: Competitive, a demand-side proxy with Medium confidence.",
+  "insights": [
+    {
+      "id": "volume",
+      "text": "63 postings relevant to the requested role were analysed (63 unique postings fetched). Adzuna reports about 63 matches in total (approximate).",
+      "n": 63,
+      "confidence": "High",
+      "confidence_key": "volume"
+    },
+    {
+      "id": "recency",
+      "text": "63 of 63 dated postings are from the last 14 days. The typical (middle) age is 7.0 days.",
+      "n": 63,
+      "confidence": "High",
+      "confidence_key": "recency"
+    },
+    {
+      "id": "employers",
+      "text": "5 distinct employers are hiring among the 55 postings with a named employer; the top 3 account for 69.1% of them.",
+      "n": 55,
+      "confidence": "High",
+      "confidence_key": "employers"
+    },
+    {
+      "id": "salary",
+      "text": "Advertised, non-predicted salary midpoints: median INR 579,000; middle 50% INR 564,500 to INR 593,500 per year (annual assumed), based on 30 postings. 47.6% of relevant postings disclose a usable range.",
+      "n": 30,
+      "confidence": "Medium",
+      "confidence_key": "salary"
+    },
+    {
+      "id": "skills",
+      "text": "Most frequently mentioned technical skills, as lower bounds from description snippets: Python (at least 63.5%), Excel (at least 36.5%), Power BI (at least 36.5%), SQL (at least 36.5%), A/B testing (at least 31.7%). Soft skills named most often: Communication (at least 36.5%), Stakeholder management (at least 31.7%).",
+      "n": 63,
+      "confidence": "Medium",
+      "confidence_key": "skills"
+    },
+    {
+      "id": "contract",
+      "text": "20 of 63 postings state a contract time or type; the working arrangement (remote, hybrid, on-site) is not provided by Adzuna and is not inferred.",
+      "n": 20,
+      "confidence": "Medium",
+      "confidence_key": "contract"
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "title_candidates": [
+      {
+        "title": "Data Analyst",
+        "count": 43
+      },
+      {
+        "title": "Senior Data Analyst",
+        "count": 20
+      }
+    ],
+    "title_note": "The most common title among the relevant postings is suggested; check it against your own level and scope.",
+    "salary_band": {
+      "status": "available",
+      "currency": "INR",
+      "period": "annual (assumed)",
+      "low": 564500.0,
+      "median": 579000.0,
+      "high": 593500.0,
+      "n": 30,
+      "coverage_pct": 47.6,
+      "confidence": "Medium",
+      "note": ""
+    },
+    "top_skills": [
+      {
+        "name": "Python",
+        "kind": "technical",
+        "count": 40,
+        "pct": 63.5,
+        "confidence": "Medium"
+      },
+      {
+        "name": "Excel",
+        "kind": "technical",
+        "count": 23,
+        "pct": 36.5,
+        "confidence": "Medium"
+      },
+      {
+        "name": "Power BI",
+        "kind": "technical",
+        "count": 23,
+        "pct": 36.5,
+        "confidence": "Medium"
+      },
+      {
+        "name": "SQL",
+        "kind": "technical",
+        "count": 23,
+        "pct": 36.5,
+        "confidence": "Medium"
+      },
+      {
+        "name": "A/B testing",
+        "kind": "technical",
+        "count": 20,
+        "pct": 31.7,
+        "confidence": "Medium"
+      },
+      {
+        "name": "Communication",
+        "kind": "soft",
+        "count": 23,
+        "pct": 36.5,
+        "confidence": "Medium"
+      },
+      {
+        "name": "Stakeholder management",
+        "kind": "soft",
+        "count": 20,
+        "pct": 31.7,
+        "confidence": "Medium"
+      }
+    ],
+    "skills_note": "Counts are lower bounds from description snippets, and skills come from a fixed catalogue."
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "1 of 3 demand-side signals are high: volume not high (63 relevant postings); freshness high (100.0% of 63 dated postings are from the last 14 days); employer breadth not high (5 distinct employers, top 3 hold 69.1%). This is a proxy from posting data only; talent supply was not measured.",
+    "high_signals": 1,
+    "signals": [
+      {
+        "name": "volume",
+        "high": false,
+        "value": 63.0,
+        "threshold": "100 or more relevant postings",
+        "detail": "63 relevant postings"
+      },
+      {
+        "name": "freshness",
+        "high": true,
+        "value": 100.0,
+        "threshold": "50% or more from the last 14 days",
+        "detail": "100.0% of 63 dated postings are from the last 14 days"
+      },
+      {
+        "name": "employer breadth",
+        "high": false,
+        "value": 5.0,
+        "threshold": "15+ employers and top 3 at most 50%",
+        "detail": "5 distinct employers, top 3 hold 69.1%"
+      }
+    ],
+    "confidence": "Medium",
+    "basis": "Demand-side proxy computed from posting data only; it is NOT a measurement of talent supply. Hard to fill = all 3 demand signals are high, Competitive = 1 or 2, Favourable = none. Thresholds are judgement calls: volume needs 100+ relevant postings (the sample is capped by the search target), freshness needs 50%+ of dated postings from the last 14 days, breadth needs 15+ distinct employers with the top 3 holding at most 50% of named postings. Confidence is the lowest of the volume, recency and employer tags, never above Medium, and Low when fewer than 10 postings are relevant."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "assumptions": [
+      "Treated Bangalore as the city of Bengaluru."
+    ],
+    "search": {
+      "fetched": 63,
+      "relevant": 63,
+      "excluded_by_rules": 0,
+      "excluded_after_model_review": 0,
+      "kept_unverified": 0,
+      "broaden_rounds": 0,
+      "adzuna_reported_matches": 63,
+      "country": "in",
+      "where": "Bangalore",
+      "max_days_old": 30
+    },
+    "notes": [
+      "Request: role='Data Analyst', location='Bangalore', details=''.",
+      "Assumption: Treated Bangalore as the city of Bengaluru.",
+      "Search plan: country=in, where='Bangalore', titles=['data analyst'], last 30 days, target 50 postings.",
+      "Fetch round 1: 63 postings returned, 63 new after removing duplicates (63 total).",
+      "Relevance check: kept 63 of 63 postings (0 excluded on title/description evidence, 0 excluded after model review of 0 borderline title(s); 0 model call(s), 0 title(s) answered from cache).",
+      "Salary analysis (IN, INR, annual assumed): status=available; 30 of 63 relevant postings eligible; 3 predicted salaries reported separately.",
+      "Skill analysis (lower bounds, catalogue 2026.12-v2): status=available; 63 of 63 relevant postings analysable; 11 technical and 2 soft skills listed.",
+      "Demand analysis (as of 2026-12-14): status=available; 63 relevant postings; 5 distinct employers; sample complete.",
+      "Confidence tags assigned (19 in total): Posting volume High, Recency High, Employers High, Contract fields Medium, Salary Medium, Skills overall Medium."
+    ]
+  },
+  "data_quality": {
+    "partial_fetch_failure": false,
+    "fetch_errors": [],
+    "sample_truncated": false,
+    "unverified_relevance_share_pct": 0.0,
+    "description_note": "60 of 63 descriptions are exactly 500 characters long, which indicates truncation: the text is a snippet, not the full description.",
+    "warnings": [
+      "60 of 63 descriptions are exactly 500 characters long, which indicates truncation: the text is a snippet, not the full description."
+    ]
+  },
+  "failure_reason": "",
+  "analyses": {
+    "salary": {
+      "status": "available",
+      "reason": "30 of 63 relevant postings have a valid, non-predicted salary range.",
+      "country": "in",
+      "currency": "INR",
+      "currency_source": "ISO 4217 currency of the country (Unicode CLDR territory data). Adzuna reporting in this local currency is an assumption.",
+      "period": "annual",
+      "units_assumption": "Assumption: Adzuna salary_min and salary_max are treated as ANNUAL amounts in the country's local currency. This is not verified for every posting, and the Adzuna documentation reviewed does not state the period or currency of these fields. It rests on 5 manually inspected listings (India and the US): INR 10,000-20,000 per month appeared in the API as 120,000-240,000, and $95-$101.05 per hour as 197,600-210,184 (two listings showed a conversion, two were already annual, one gave no period). No conversion is applied here.",
+      "units_inspected": true,
+      "min_records": 5,
+      "counts": {
+        "relevant_postings": 63,
+        "eligible": 30,
+        "predicted": 3,
+        "no_salary": 30,
+        "incomplete": 0,
+        "invalid": 0,
+        "reversed": 0,
+        "unknown_predicted_flag": 0,
+        "other_country": 0,
+        "country_unknown": 0,
+        "other_country_breakdown": {}
+      },
+      "coverage_pct": 47.6,
+      "stats": {
+        "n": 30,
+        "median": 579000.0,
+        "p25": 564500.0,
+        "p75": 593500.0,
+        "observed_min": 400000.0,
+        "observed_max": 758000.0,
+        "method": "Midpoint (salary_min + salary_max) / 2 per eligible posting; median; 25th and 75th percentiles by linear interpolation (Python statistics.quantiles, method='inclusive')."
+      },
+      "predicted": {
+        "label": "Adzuna-predicted estimates. They are not advertised pay and are excluded from the statistics.",
+        "count": 3,
+        "valid_range_count": 3,
+        "observed_min": 9876543.0,
+        "observed_max": 9876546.0
+      },
+      "ids_by_bucket": {
+        "eligible": [
+          "zzid0",
+          "zzid2",
+          "zzid4",
+          "zzid6",
+          "zzid8",
+          "zzid10",
+          "zzid12",
+          "zzid14",
+          "zzid16",
+          "zzid18",
+          "zzid20",
+          "zzid22",
+          "zzid24",
+          "zzid26",
+          "zzid28",
+          "zzid30",
+          "zzid32",
+          "zzid34",
+          "zzid36",
+          "zzid38",
+          "zzid40",
+          "zzid42",
+          "zzid44",
+          "zzid46",
+          "zzid48",
+          "zzid50",
+          "zzid52",
+          "zzid54",
+          "zzid56",
+          "zzid58"
+        ],
+        "predicted": [
+          "zzid900",
+          "zzid901",
+          "zzid902"
+        ],
+        "no_salary": [
+          "zzid1",
+          "zzid3",
+          "zzid5",
+          "zzid7",
+          "zzid9",
+          "zzid11",
+          "zzid13",
+          "zzid15",
+          "zzid17",
+          "zzid19",
+          "zzid21",
+          "zzid23",
+          "zzid25",
+          "zzid27",
+          "zzid29",
+          "zzid31",
+          "zzid33",
+          "zzid35",
+          "zzid37",
+          "zzid39",
+          "zzid41",
+          "zzid43",
+          "zzid45",
+          "zzid47",
+          "zzid49",
+          "zzid51",
+          "zzid53",
+          "zzid55",
+          "zzid57",
+          "zzid59"
+        ],
+        "incomplete": [],
+        "invalid": [],
+        "reversed": [],
+        "unknown_predicted_flag": [],
+        "other_country": [],
+        "country_unknown": []
+      },
+      "notes": []
+    },
+    "skills": {
+      "status": "available",
+      "reason": "63 of 63 relevant postings have enough description text to analyse.",
+      "lower_bound": true,
+      "basis": "Lower-bound estimates. A skill is counted only when its name appears in the posting title or in the description text Adzuna returned, which is usually a short snippet rather than the full description. A skill mentioned only in the unseen part of a posting is not counted, so true demand is at least these figures. Percentages use postings with at least 50 characters of description as the denominator. Skills come from a fixed catalogue, so skills outside it are not reported.",
+      "relevant_postings": 63,
+      "analysable_postings": 63,
+      "no_text_postings": 0,
+      "min_description_chars": 50,
+      "min_support": 2,
+      "batch_size": 50,
+      "technical": [
+        {
+          "id": "python",
+          "name": "Python",
+          "kind": "technical",
+          "count": 40,
+          "pct": 63.5,
+          "supporting_ids": [
+            "zzid1",
+            "zzid2",
+            "zzid4",
+            "zzid5",
+            "zzid7",
+            "zzid8",
+            "zzid10",
+            "zzid11",
+            "zzid13",
+            "zzid14",
+            "zzid16",
+            "zzid17",
+            "zzid19",
+            "zzid20",
+            "zzid22",
+            "zzid23",
+            "zzid25",
+            "zzid26",
+            "zzid28",
+            "zzid29",
+            "zzid31",
+            "zzid32",
+            "zzid34",
+            "zzid35",
+            "zzid37",
+            "zzid38",
+            "zzid40",
+            "zzid41",
+            "zzid43",
+            "zzid44",
+            "zzid46",
+            "zzid47",
+            "zzid49",
+            "zzid50",
+            "zzid52",
+            "zzid53",
+            "zzid55",
+            "zzid56",
+            "zzid58",
+            "zzid59"
+          ],
+          "matched_forms": {
+            "Python": 40
+          }
+        },
+        {
+          "id": "excel",
+          "name": "Excel",
+          "kind": "technical",
+          "count": 23,
+          "pct": 36.5,
+          "supporting_ids": [
+            "zzid0",
+            "zzid3",
+            "zzid6",
+            "zzid9",
+            "zzid12",
+            "zzid15",
+            "zzid18",
+            "zzid21",
+            "zzid24",
+            "zzid27",
+            "zzid30",
+            "zzid33",
+            "zzid36",
+            "zzid39",
+            "zzid42",
+            "zzid45",
+            "zzid48",
+            "zzid51",
+            "zzid54",
+            "zzid57",
+            "zzid900",
+            "zzid901",
+            "zzid902"
+          ],
+          "matched_forms": {
+            "excel": 23
+          }
+        },
+        {
+          "id": "power_bi",
+          "name": "Power BI",
+          "kind": "technical",
+          "count": 23,
+          "pct": 36.5,
+          "supporting_ids": [
+            "zzid0",
+            "zzid3",
+            "zzid6",
+            "zzid9",
+            "zzid12",
+            "zzid15",
+            "zzid18",
+            "zzid21",
+            "zzid24",
+            "zzid27",
+            "zzid30",
+            "zzid33",
+            "zzid36",
+            "zzid39",
+            "zzid42",
+            "zzid45",
+            "zzid48",
+            "zzid51",
+            "zzid54",
+            "zzid57",
+            "zzid900",
+            "zzid901",
+            "zzid902"
+          ],
+          "matched_forms": {
+            "Power BI": 23
+          }
+        },
+        {
+          "id": "sql",
+          "name": "SQL",
+          "kind": "technical",
+          "count": 23,
+          "pct": 36.5,
+          "supporting_ids": [
+            "zzid0",
+            "zzid3",
+            "zzid6",
+            "zzid9",
+            "zzid12",
+            "zzid15",
+            "zzid18",
+            "zzid21",
+            "zzid24",
+            "zzid27",
+            "zzid30",
+            "zzid33",
+            "zzid36",
+            "zzid39",
+            "zzid42",
+            "zzid45",
+            "zzid48",
+            "zzid51",
+            "zzid54",
+            "zzid57",
+            "zzid900",
+            "zzid901",
+            "zzid902"
+          ],
+          "matched_forms": {
+            "SQL": 23
+          }
+        },
+        {
+          "id": "ab_testing",
+          "name": "A/B testing",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [
+            "zzid2",
+            "zzid5",
+            "zzid8",
+            "zzid11",
+            "zzid14",
+            "zzid17",
+            "zzid20",
+            "zzid23",
+            "zzid26",
+            "zzid29",
+            "zzid32",
+            "zzid35",
+            "zzid38",
+            "zzid41",
+            "zzid44",
+            "zzid47",
+            "zzid50",
+            "zzid53",
+            "zzid56",
+            "zzid59"
+          ],
+          "matched_forms": {
+            "A/B testing": 20
+          }
+        },
+        {
+          "id": "aws",
+          "name": "AWS",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [
+            "zzid1",
+            "zzid4",
+            "zzid7",
+            "zzid10",
+            "zzid13",
+            "zzid16",
+            "zzid19",
+            "zzid22",
+            "zzid25",
+            "zzid28",
+            "zzid31",
+            "zzid34",
+            "zzid37",
+            "zzid40",
+            "zzid43",
+            "zzid46",
+            "zzid49",
+            "zzid52",
+            "zzid55",
+            "zzid58"
+          ],
+          "matched_forms": {
+            "AWS": 20
+          }
+        },
+        {
+          "id": "dbt",
+          "name": "dbt",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [
+            "zzid2",
+            "zzid5",
+            "zzid8",
+            "zzid11",
+            "zzid14",
+            "zzid17",
+            "zzid20",
+            "zzid23",
+            "zzid26",
+            "zzid29",
+            "zzid32",
+            "zzid35",
+            "zzid38",
+            "zzid41",
+            "zzid44",
+            "zzid47",
+            "zzid50",
+            "zzid53",
+            "zzid56",
+            "zzid59"
+          ],
+          "matched_forms": {
+            "dbt": 20
+          }
+        },
+        {
+          "id": "pandas",
+          "name": "pandas",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [
+            "zzid1",
+            "zzid4",
+            "zzid7",
+            "zzid10",
+            "zzid13",
+            "zzid16",
+            "zzid19",
+            "zzid22",
+            "zzid25",
+            "zzid28",
+            "zzid31",
+            "zzid34",
+            "zzid37",
+            "zzid40",
+            "zzid43",
+            "zzid46",
+            "zzid49",
+            "zzid52",
+            "zzid55",
+            "zzid58"
+          ],
+          "matched_forms": {
+            "pandas": 20
+          }
+        },
+        {
+          "id": "snowflake",
+          "name": "Snowflake",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [
+            "zzid2",
+            "zzid5",
+            "zzid8",
+            "zzid11",
+            "zzid14",
+            "zzid17",
+            "zzid20",
+            "zzid23",
+            "zzid26",
+            "zzid29",
+            "zzid32",
+            "zzid35",
+            "zzid38",
+            "zzid41",
+            "zzid44",
+            "zzid47",
+            "zzid50",
+            "zzid53",
+            "zzid56",
+            "zzid59"
+          ],
+          "matched_forms": {
+            "Snowflake": 20
+          }
+        },
+        {
+          "id": "statistics",
+          "name": "Statistical analysis",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [
+            "zzid2",
+            "zzid5",
+            "zzid8",
+            "zzid11",
+            "zzid14",
+            "zzid17",
+            "zzid20",
+            "zzid23",
+            "zzid26",
+            "zzid29",
+            "zzid32",
+            "zzid35",
+            "zzid38",
+            "zzid41",
+            "zzid44",
+            "zzid47",
+            "zzid50",
+            "zzid53",
+            "zzid56",
+            "zzid59"
+          ],
+          "matched_forms": {
+            "statistics": 20
+          }
+        },
+        {
+          "id": "tableau",
+          "name": "Tableau",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [
+            "zzid1",
+            "zzid4",
+            "zzid7",
+            "zzid10",
+            "zzid13",
+            "zzid16",
+            "zzid19",
+            "zzid22",
+            "zzid25",
+            "zzid28",
+            "zzid31",
+            "zzid34",
+            "zzid37",
+            "zzid40",
+            "zzid43",
+            "zzid46",
+            "zzid49",
+            "zzid52",
+            "zzid55",
+            "zzid58"
+          ],
+          "matched_forms": {
+            "Tableau": 20
+          }
+        }
+      ],
+      "soft": [
+        {
+          "id": "communication",
+          "name": "Communication",
+          "kind": "soft",
+          "count": 23,
+          "pct": 36.5,
+          "supporting_ids": [
+            "zzid0",
+            "zzid3",
+            "zzid6",
+            "zzid9",
+            "zzid12",
+            "zzid15",
+            "zzid18",
+            "zzid21",
+            "zzid24",
+            "zzid27",
+            "zzid30",
+            "zzid33",
+            "zzid36",
+            "zzid39",
+            "zzid42",
+            "zzid45",
+            "zzid48",
+            "zzid51",
+            "zzid54",
+            "zzid57",
+            "zzid900",
+            "zzid901",
+            "zzid902"
+          ],
+          "matched_forms": {
+            "communication skills": 23
+          }
+        },
+        {
+          "id": "stakeholder_management",
+          "name": "Stakeholder management",
+          "kind": "soft",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [
+            "zzid1",
+            "zzid4",
+            "zzid7",
+            "zzid10",
+            "zzid13",
+            "zzid16",
+            "zzid19",
+            "zzid22",
+            "zzid25",
+            "zzid28",
+            "zzid31",
+            "zzid34",
+            "zzid37",
+            "zzid40",
+            "zzid43",
+            "zzid46",
+            "zzid49",
+            "zzid52",
+            "zzid55",
+            "zzid58"
+          ],
+          "matched_forms": {
+            "stakeholder management": 20
+          }
+        }
+      ],
+      "technical_found": 11,
+      "soft_found": 2,
+      "postings_with_any_skill": 63,
+      "catalogue_coverage_pct": 100.0,
+      "evidence": {
+        "described_postings": 63,
+        "min_length": 366,
+        "max_length": 500,
+        "most_common_length": 500,
+        "most_common_count": 60,
+        "truncation_suspected": true,
+        "note": "60 of 63 descriptions are exactly 500 characters long, which indicates truncation: the text is a snippet, not the full description."
+      },
+      "catalogue_version": "2026.12-v2",
+      "catalogue_size": 128,
+      "notes": [
+        "60 of 63 descriptions are exactly 500 characters long, which indicates truncation: the text is a snippet, not the full description."
+      ]
+    },
+    "demand": {
+      "status": "available",
+      "as_of": "2026-12-14",
+      "relevant_postings": 63,
+      "fetched_postings": 63,
+      "total_available": 63,
+      "sample_truncated": false,
+      "countries": {
+        "in": 63
+      },
+      "employers": [
+        {
+          "name": "ZORK ANALYTICS PRIVATE LIMITED",
+          "key": "zork analytics",
+          "count": 18,
+          "share_pct": 32.7,
+          "variants": {
+            "ZORK ANALYTICS PRIVATE LIMITED": 9,
+            "Zork Analytics Pvt Ltd": 9
+          }
+        },
+        {
+          "name": "Hooli",
+          "key": "hooli",
+          "count": 11,
+          "share_pct": 20.0,
+          "variants": {
+            "Hooli": 11
+          }
+        },
+        {
+          "name": "Globex Corp",
+          "key": "globex",
+          "count": 9,
+          "share_pct": 16.4,
+          "variants": {
+            "Globex Corp": 9
+          }
+        },
+        {
+          "name": "Initech",
+          "key": "initech",
+          "count": 9,
+          "share_pct": 16.4,
+          "variants": {
+            "Initech": 9
+          }
+        },
+        {
+          "name": "Umbrella Ltd",
+          "key": "umbrella",
+          "count": 8,
+          "share_pct": 14.5,
+          "variants": {
+            "Umbrella Ltd": 8
+          }
+        }
+      ],
+      "employers_named_postings": 55,
+      "employers_unlisted_postings": 8,
+      "distinct_employers": 5,
+      "top3_share_pct": 69.1,
+      "parsed_dates": 63,
+      "unparseable_dates": 0,
+      "future_dated": 0,
+      "newest": "2026-12-13",
+      "oldest": "2026-12-01",
+      "typical_age_days": 7.0,
+      "windows": [
+        {
+          "days": 7,
+          "count": 28,
+          "lower_bound": false
+        },
+        {
+          "days": 14,
+          "count": 63,
+          "lower_bound": false
+        },
+        {
+          "days": 30,
+          "count": 63,
+          "lower_bound": false
+        }
+      ],
+      "weekly": [
+        {
+          "week_start": "2026-11-09",
+          "count": 0
+        },
+        {
+          "week_start": "2026-11-16",
+          "count": 0
+        },
+        {
+          "week_start": "2026-11-23",
+          "count": 0
+        },
+        {
+          "week_start": "2026-11-30",
+          "count": 30
+        },
+        {
+          "week_start": "2026-12-07",
+          "count": 33
+        },
+        {
+          "week_start": "2026-12-14",
+          "count": 0
+        }
+      ],
+      "contract_time": {
+        "full_time": 20,
+        "not stated": 43
+      },
+      "contract_type": {
+        "not stated": 63
+      },
+      "contract_stated_postings": 20,
+      "working_arrangement": "Not provided by Adzuna's fields; not inferred.",
+      "notes": [
+        "8 posting(s) had no usable employer name (blank or a placeholder such as 'Confidential')."
+      ]
+    },
+    "confidence": {
+      "volume": {
+        "level": "High",
+        "n": 63,
+        "reasons": [
+          "Relevant postings: n=63. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "employers": {
+        "level": "High",
+        "n": 55,
+        "reasons": [
+          "Postings with a named employer: n=55. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "recency": {
+        "level": "High",
+        "n": 63,
+        "reasons": [
+          "Postings with a readable date: n=63. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "contract": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings stating a contract field: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "salary": {
+        "level": "Medium",
+        "n": 30,
+        "reasons": [
+          "Postings with a usable salary range: n=30. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low.",
+          "limit: salary figures assume Adzuna amounts are annual and in local currency, which is unverified.",
+          "limit: usable non-predicted salary ranges covers 30 of 63 relevant postings (47.6%), under 50%."
+        ]
+      },
+      "skills": {
+        "level": "Medium",
+        "n": 63,
+        "reasons": [
+          "Postings with a readable description: n=63. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low.",
+          "limit: skills come from description snippets, so counts are lower bounds."
+        ]
+      },
+      "skill:python": {
+        "level": "Medium",
+        "n": 40,
+        "reasons": [
+          "Postings mentioning Python: n=40. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low.",
+          "limit: skills come from description snippets, so counts are lower bounds."
+        ]
+      },
+      "skill:excel": {
+        "level": "Medium",
+        "n": 23,
+        "reasons": [
+          "Postings mentioning Excel: n=23. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:power_bi": {
+        "level": "Medium",
+        "n": 23,
+        "reasons": [
+          "Postings mentioning Power BI: n=23. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:sql": {
+        "level": "Medium",
+        "n": 23,
+        "reasons": [
+          "Postings mentioning SQL: n=23. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:ab_testing": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning A/B testing: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:aws": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning AWS: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:dbt": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning dbt: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:pandas": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning pandas: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:snowflake": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning Snowflake: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:statistics": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning Statistical analysis: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:tableau": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning Tableau: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:communication": {
+        "level": "Medium",
+        "n": 23,
+        "reasons": [
+          "Postings mentioning Communication: n=23. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:stakeholder_management": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning Stakeholder management: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "One snapshot of Adzuna postings. There is no trend or history, so the hiring outlook cannot say whether the market is heating up or cooling down.",
+    "The hiring outlook is a demand-side proxy; the number of available candidates is not measured.",
+    "Descriptions returned by Adzuna are short snippets, so skill counts are lower bounds. Skills come from a fixed, hand-written catalogue and anything outside it is not reported.",
+    "Adzuna is the only source and does not list every posting. Duplicates are removed by title, company and location.",
+    "Salary figures assume Adzuna amounts are annual and in the local currency; this is not verified for every posting. Adzuna-predicted salaries are excluded from the statistics. A posting that has a salary but no predicted flag from Adzuna is currently treated as not predicted (a known issue awaiting a separate fix).",
+    "Employer names are grouped with a heuristic (case, punctuation and legal suffixes are ignored).",
+    "Confidence levels use rule-of-thumb thresholds (30+ postings High, 10-29 Medium, fewer Low) and are not statistical probabilities.",
+    "The total number of matches Adzuna reports is the largest count from any single title search, so it is approximate."
+  ],
+  "attribution": "Job-market data: The Adzuna API (https://www.adzuna.co.uk). Adzuna is the source of all posting, salary and vacancy data in this brief.",
+  "detail_note": "Local report with a per-posting evidence index. Do not publish it: Adzuna's terms restrict publishing listings and require written agreement for uses beyond personal or academic research.",
+  "evidence": [
+    {
+      "id": "zzid0",
+      "title": "Data Analyst",
+      "company": "Zork Analytics Pvt Ltd",
+      "location": "KoramangalaZZ 0",
+      "category": "",
+      "created": "2026-12-01T00:00:00Z",
+      "url": "https://example.test/job/ZZ0"
+    },
+    {
+      "id": "zzid1",
+      "title": "Senior Data Analyst",
+      "company": "ZORK ANALYTICS PRIVATE LIMITED",
+      "location": "KoramangalaZZ 1",
+      "category": "",
+      "created": "2026-12-02T00:00:00Z",
+      "url": "https://example.test/job/ZZ1"
+    },
+    {
+      "id": "zzid10",
+      "title": "Senior Data Analyst",
+      "company": "Initech",
+      "location": "KoramangalaZZ 10",
+      "category": "",
+      "created": "2026-12-11T00:00:00Z",
+      "url": "https://example.test/job/ZZ10"
+    },
+    {
+      "id": "zzid11",
+      "title": "Data Analyst",
+      "company": "Confidential",
+      "location": "KoramangalaZZ 11",
+      "category": "",
+      "created": "2026-12-12T00:00:00Z",
+      "url": "https://example.test/job/ZZ11"
+    },
+    {
+      "id": "zzid12",
+      "title": "Data Analyst",
+      "company": "Umbrella Ltd",
+      "location": "KoramangalaZZ 12",
+      "category": "",
+      "created": "2026-12-13T00:00:00Z",
+      "url": "https://example.test/job/ZZ12"
+    },
+    {
+      "id": "zzid13",
+      "title": "Senior Data Analyst",
+      "company": "Hooli",
+      "location": "KoramangalaZZ 13",
+      "category": "",
+      "created": "2026-12-01T00:00:00Z",
+      "url": "https://example.test/job/ZZ13"
+    },
+    {
+      "id": "zzid14",
+      "title": "Data Analyst",
+      "company": "Zork Analytics Pvt Ltd",
+      "location": "KoramangalaZZ 14",
+      "category": "",
+      "created": "2026-12-02T00:00:00Z",
+      "url": "https://example.test/job/ZZ14"
+    },
+    {
+      "id": "zzid15",
+      "title": "Data Analyst",
+      "company": "ZORK ANALYTICS PRIVATE LIMITED",
+      "location": "KoramangalaZZ 15",
+      "category": "",
+      "created": "2026-12-03T00:00:00Z",
+      "url": "https://example.test/job/ZZ15"
+    },
+    {
+      "id": "zzid16",
+      "title": "Senior Data Analyst",
+      "company": "Globex Corp",
+      "location": "KoramangalaZZ 16",
+      "category": "",
+      "created": "2026-12-04T00:00:00Z",
+      "url": "https://example.test/job/ZZ16"
+    },
+    {
+      "id": "zzid17",
+      "title": "Data Analyst",
+      "company": "Initech",
+      "location": "KoramangalaZZ 17",
+      "category": "",
+      "created": "2026-12-05T00:00:00Z",
+      "url": "https://example.test/job/ZZ17"
+    },
+    {
+      "id": "zzid18",
+      "title": "Data Analyst",
+      "company": "Confidential",
+      "location": "KoramangalaZZ 18",
+      "category": "",
+      "created": "2026-12-06T00:00:00Z",
+      "url": "https://example.test/job/ZZ18"
+    },
+    {
+      "id": "zzid19",
+      "title": "Senior Data Analyst",
+      "company": "Umbrella Ltd",
+      "location": "KoramangalaZZ 19",
+      "category": "",
+      "created": "2026-12-07T00:00:00Z",
+      "url": "https://example.test/job/ZZ19"
+    },
+    {
+      "id": "zzid2",
+      "title": "Data Analyst",
+      "company": "Globex Corp",
+      "location": "KoramangalaZZ 2",
+      "category": "",
+      "created": "2026-12-03T00:00:00Z",
+      "url": "https://example.test/job/ZZ2"
+    },
+    {
+      "id": "zzid20",
+      "title": "Data Analyst",
+      "company": "Hooli",
+      "location": "KoramangalaZZ 20",
+      "category": "",
+      "created": "2026-12-08T00:00:00Z",
+      "url": "https://example.test/job/ZZ20"
+    },
+    {
+      "id": "zzid21",
+      "title": "Data Analyst",
+      "company": "Zork Analytics Pvt Ltd",
+      "location": "KoramangalaZZ 21",
+      "category": "",
+      "created": "2026-12-09T00:00:00Z",
+      "url": "https://example.test/job/ZZ21"
+    },
+    {
+      "id": "zzid22",
+      "title": "Senior Data Analyst",
+      "company": "ZORK ANALYTICS PRIVATE LIMITED",
+      "location": "KoramangalaZZ 22",
+      "category": "",
+      "created": "2026-12-10T00:00:00Z",
+      "url": "https://example.test/job/ZZ22"
+    },
+    {
+      "id": "zzid23",
+      "title": "Data Analyst",
+      "company": "Globex Corp",
+      "location": "KoramangalaZZ 23",
+      "category": "",
+      "created": "2026-12-11T00:00:00Z",
+      "url": "https://example.test/job/ZZ23"
+    },
+    {
+      "id": "zzid24",
+      "title": "Data Analyst",
+      "company": "Initech",
+      "location": "KoramangalaZZ 24",
+      "category": "",
+      "created": "2026-12-12T00:00:00Z",
+      "url": "https://example.test/job/ZZ24"
+    },
+    {
+      "id": "zzid25",
+      "title": "Senior Data Analyst",
+      "company": "Confidential",
+      "location": "KoramangalaZZ 25",
+      "category": "",
+      "created": "2026-12-13T00:00:00Z",
+      "url": "https://example.test/job/ZZ25"
+    },
+    {
+      "id": "zzid26",
+      "title": "Data Analyst",
+      "company": "Umbrella Ltd",
+      "location": "KoramangalaZZ 26",
+      "category": "",
+      "created": "2026-12-01T00:00:00Z",
+      "url": "https://example.test/job/ZZ26"
+    },
+    {
+      "id": "zzid27",
+      "title": "Data Analyst",
+      "company": "Hooli",
+      "location": "KoramangalaZZ 27",
+      "category": "",
+      "created": "2026-12-02T00:00:00Z",
+      "url": "https://example.test/job/ZZ27"
+    },
+    {
+      "id": "zzid28",
+      "title": "Senior Data Analyst",
+      "company": "Zork Analytics Pvt Ltd",
+      "location": "KoramangalaZZ 28",
+      "category": "",
+      "created": "2026-12-03T00:00:00Z",
+      "url": "https://example.test/job/ZZ28"
+    },
+    {
+      "id": "zzid29",
+      "title": "Data Analyst",
+      "company": "ZORK ANALYTICS PRIVATE LIMITED",
+      "location": "KoramangalaZZ 29",
+      "category": "",
+      "created": "2026-12-04T00:00:00Z",
+      "url": "https://example.test/job/ZZ29"
+    },
+    {
+      "id": "zzid3",
+      "title": "Data Analyst",
+      "company": "Initech",
+      "location": "KoramangalaZZ 3",
+      "category": "",
+      "created": "2026-12-04T00:00:00Z",
+      "url": "https://example.test/job/ZZ3"
+    },
+    {
+      "id": "zzid30",
+      "title": "Data Analyst",
+      "company": "Globex Corp",
+      "location": "KoramangalaZZ 30",
+      "category": "",
+      "created": "2026-12-05T00:00:00Z",
+      "url": "https://example.test/job/ZZ30"
+    },
+    {
+      "id": "zzid31",
+      "title": "Senior Data Analyst",
+      "company": "Initech",
+      "location": "KoramangalaZZ 31",
+      "category": "",
+      "created": "2026-12-06T00:00:00Z",
+      "url": "https://example.test/job/ZZ31"
+    },
+    {
+      "id": "zzid32",
+      "title": "Data Analyst",
+      "company": "Confidential",
+      "location": "KoramangalaZZ 32",
+      "category": "",
+      "created": "2026-12-07T00:00:00Z",
+      "url": "https://example.test/job/ZZ32"
+    },
+    {
+      "id": "zzid33",
+      "title": "Data Analyst",
+      "company": "Umbrella Ltd",
+      "location": "KoramangalaZZ 33",
+      "category": "",
+      "created": "2026-12-08T00:00:00Z",
+      "url": "https://example.test/job/ZZ33"
+    },
+    {
+      "id": "zzid34",
+      "title": "Senior Data Analyst",
+      "company": "Hooli",
+      "location": "KoramangalaZZ 34",
+      "category": "",
+      "created": "2026-12-09T00:00:00Z",
+      "url": "https://example.test/job/ZZ34"
+    },
+    {
+      "id": "zzid35",
+      "title": "Data Analyst",
+      "company": "Zork Analytics Pvt Ltd",
+      "location": "KoramangalaZZ 35",
+      "category": "",
+      "created": "2026-12-10T00:00:00Z",
+      "url": "https://example.test/job/ZZ35"
+    },
+    {
+      "id": "zzid36",
+      "title": "Data Analyst",
+      "company": "ZORK ANALYTICS PRIVATE LIMITED",
+      "location": "KoramangalaZZ 36",
+      "category": "",
+      "created": "2026-12-11T00:00:00Z",
+      "url": "https://example.test/job/ZZ36"
+    },
+    {
+      "id": "zzid37",
+      "title": "Senior Data Analyst",
+      "company": "Globex Corp",
+      "location": "KoramangalaZZ 37",
+      "category": "",
+      "created": "2026-12-12T00:00:00Z",
+      "url": "https://example.test/job/ZZ37"
+    },
+    {
+      "id": "zzid38",
+      "title": "Data Analyst",
+      "company": "Initech",
+      "location": "KoramangalaZZ 38",
+      "category": "",
+      "created": "2026-12-13T00:00:00Z",
+      "url": "https://example.test/job/ZZ38"
+    },
+    {
+      "id": "zzid39",
+      "title": "Data Analyst",
+      "company": "Confidential",
+      "location": "KoramangalaZZ 39",
+      "category": "",
+      "created": "2026-12-01T00:00:00Z",
+      "url": "https://example.test/job/ZZ39"
+    },
+    {
+      "id": "zzid4",
+      "title": "Senior Data Analyst",
+      "company": "Confidential",
+      "location": "KoramangalaZZ 4",
+      "category": "",
+      "created": "2026-12-05T00:00:00Z",
+      "url": "https://example.test/job/ZZ4"
+    },
+    {
+      "id": "zzid40",
+      "title": "Senior Data Analyst",
+      "company": "Umbrella Ltd",
+      "location": "KoramangalaZZ 40",
+      "category": "",
+      "created": "2026-12-02T00:00:00Z",
+      "url": "https://example.test/job/ZZ40"
+    },
+    {
+      "id": "zzid41",
+      "title": "Data Analyst",
+      "company": "Hooli",
+      "location": "KoramangalaZZ 41",
+      "category": "",
+      "created": "2026-12-03T00:00:00Z",
+      "url": "https://example.test/job/ZZ41"
+    },
+    {
+      "id": "zzid42",
+      "title": "Data Analyst",
+      "company": "Zork Analytics Pvt Ltd",
+      "location": "KoramangalaZZ 42",
+      "category": "",
+      "created": "2026-12-04T00:00:00Z",
+      "url": "https://example.test/job/ZZ42"
+    },
+    {
+      "id": "zzid43",
+      "title": "Senior Data Analyst",
+      "company": "ZORK ANALYTICS PRIVATE LIMITED",
+      "location": "KoramangalaZZ 43",
+      "category": "",
+      "created": "2026-12-05T00:00:00Z",
+      "url": "https://example.test/job/ZZ43"
+    },
+    {
+      "id": "zzid44",
+      "title": "Data Analyst",
+      "company": "Globex Corp",
+      "location": "KoramangalaZZ 44",
+      "category": "",
+      "created": "2026-12-06T00:00:00Z",
+      "url": "https://example.test/job/ZZ44"
+    },
+    {
+      "id": "zzid45",
+      "title": "Data Analyst",
+      "company": "Initech",
+      "location": "KoramangalaZZ 45",
+      "category": "",
+      "created": "2026-12-07T00:00:00Z",
+      "url": "https://example.test/job/ZZ45"
+    },
+    {
+      "id": "zzid46",
+      "title": "Senior Data Analyst",
+      "company": "Confidential",
+      "location": "KoramangalaZZ 46",
+      "category": "",
+      "created": "2026-12-08T00:00:00Z",
+      "url": "https://example.test/job/ZZ46"
+    },
+    {
+      "id": "zzid47",
+      "title": "Data Analyst",
+      "company": "Umbrella Ltd",
+      "location": "KoramangalaZZ 47",
+      "category": "",
+      "created": "2026-12-09T00:00:00Z",
+      "url": "https://example.test/job/ZZ47"
+    },
+    {
+      "id": "zzid48",
+      "title": "Data Analyst",
+      "company": "Hooli",
+      "location": "KoramangalaZZ 48",
+      "category": "",
+      "created": "2026-12-10T00:00:00Z",
+      "url": "https://example.test/job/ZZ48"
+    },
+    {
+      "id": "zzid49",
+      "title": "Senior Data Analyst",
+      "company": "Zork Analytics Pvt Ltd",
+      "location": "KoramangalaZZ 49",
+      "category": "",
+      "created": "2026-12-11T00:00:00Z",
+      "url": "https://example.test/job/ZZ49"
+    },
+    {
+      "id": "zzid5",
+      "title": "Data Analyst",
+      "company": "Umbrella Ltd",
+      "location": "KoramangalaZZ 5",
+      "category": "",
+      "created": "2026-12-06T00:00:00Z",
+      "url": "https://example.test/job/ZZ5"
+    },
+    {
+      "id": "zzid50",
+      "title": "Data Analyst",
+      "company": "ZORK ANALYTICS PRIVATE LIMITED",
+      "location": "KoramangalaZZ 50",
+      "category": "",
+      "created": "2026-12-12T00:00:00Z",
+      "url": "https://example.test/job/ZZ50"
+    },
+    {
+      "id": "zzid51",
+      "title": "Data Analyst",
+      "company": "Globex Corp",
+      "location": "KoramangalaZZ 51",
+      "category": "",
+      "created": "2026-12-13T00:00:00Z",
+      "url": "https://example.test/job/ZZ51"
+    },
+    {
+      "id": "zzid52",
+      "title": "Senior Data Analyst",
+      "company": "Initech",
+      "location": "KoramangalaZZ 52",
+      "category": "",
+      "created": "2026-12-01T00:00:00Z",
+      "url": "https://example.test/job/ZZ52"
+    },
+    {
+      "id": "zzid53",
+      "title": "Data Analyst",
+      "company": "Confidential",
+      "location": "KoramangalaZZ 53",
+      "category": "",
+      "created": "2026-12-02T00:00:00Z",
+      "url": "https://example.test/job/ZZ53"
+    },
+    {
+      "id": "zzid54",
+      "title": "Data Analyst",
+      "company": "Umbrella Ltd",
+      "location": "KoramangalaZZ 54",
+      "category": "",
+      "created": "2026-12-03T00:00:00Z",
+      "url": "https://example.test/job/ZZ54"
+    },
+    {
+      "id": "zzid55",
+      "title": "Senior Data Analyst",
+      "company": "Hooli",
+      "location": "KoramangalaZZ 55",
+      "category": "",
+      "created": "2026-12-04T00:00:00Z",
+      "url": "https://example.test/job/ZZ55"
+    },
+    {
+      "id": "zzid56",
+      "title": "Data Analyst",
+      "company": "Zork Analytics Pvt Ltd",
+      "location": "KoramangalaZZ 56",
+      "category": "",
+      "created": "2026-12-05T00:00:00Z",
+      "url": "https://example.test/job/ZZ56"
+    },
+    {
+      "id": "zzid57",
+      "title": "Data Analyst",
+      "company": "ZORK ANALYTICS PRIVATE LIMITED",
+      "location": "KoramangalaZZ 57",
+      "category": "",
+      "created": "2026-12-06T00:00:00Z",
+      "url": "https://example.test/job/ZZ57"
+    },
+    {
+      "id": "zzid58",
+      "title": "Senior Data Analyst",
+      "company": "Globex Corp",
+      "location": "KoramangalaZZ 58",
+      "category": "",
+      "created": "2026-12-07T00:00:00Z",
+      "url": "https://example.test/job/ZZ58"
+    },
+    {
+      "id": "zzid59",
+      "title": "Data Analyst",
+      "company": "Initech",
+      "location": "KoramangalaZZ 59",
+      "category": "",
+      "created": "2026-12-08T00:00:00Z",
+      "url": "https://example.test/job/ZZ59"
+    },
+    {
+      "id": "zzid6",
+      "title": "Data Analyst",
+      "company": "Hooli",
+      "location": "KoramangalaZZ 6",
+      "category": "",
+      "created": "2026-12-07T00:00:00Z",
+      "url": "https://example.test/job/ZZ6"
+    },
+    {
+      "id": "zzid7",
+      "title": "Senior Data Analyst",
+      "company": "Zork Analytics Pvt Ltd",
+      "location": "KoramangalaZZ 7",
+      "category": "",
+      "created": "2026-12-08T00:00:00Z",
+      "url": "https://example.test/job/ZZ7"
+    },
+    {
+      "id": "zzid8",
+      "title": "Data Analyst",
+      "company": "ZORK ANALYTICS PRIVATE LIMITED",
+      "location": "KoramangalaZZ 8",
+      "category": "",
+      "created": "2026-12-09T00:00:00Z",
+      "url": "https://example.test/job/ZZ8"
+    },
+    {
+      "id": "zzid9",
+      "title": "Data Analyst",
+      "company": "Globex Corp",
+      "location": "KoramangalaZZ 9",
+      "category": "",
+      "created": "2026-12-10T00:00:00Z",
+      "url": "https://example.test/job/ZZ9"
+    },
+    {
+      "id": "zzid900",
+      "title": "Data Analyst",
+      "company": "Hooli",
+      "location": "City 900",
+      "category": "",
+      "created": "2026-12-12T00:00:00Z",
+      "url": "https://example.test/job/ZZ900"
+    },
+    {
+      "id": "zzid901",
+      "title": "Data Analyst",
+      "company": "Hooli",
+      "location": "City 901",
+      "category": "",
+      "created": "2026-12-12T00:00:00Z",
+      "url": "https://example.test/job/ZZ901"
+    },
+    {
+      "id": "zzid902",
+      "title": "Data Analyst",
+      "company": "Hooli",
+      "location": "City 902",
+      "category": "",
+      "created": "2026-12-12T00:00:00Z",
+      "url": "https://example.test/job/ZZ902"
+    }
+  ]
+}

@@ -65,7 +65,7 @@ def test_new_nodes_form_a_chain_between_salary_and_preview():
 def test_each_analysis_runs_once_in_order_after_relevance():
     order, values, *_ = run(batch())
     chain = ["filter_relevance", "analyse_salary", "analyse_skills", "analyse_demand", "assign_confidence", "preview"]
-    assert [n for n in order if n in chain] == chain and order[-1] == "preview"
+    assert [n for n in order if n in chain] == chain and order[-2:] == ["preview", "write_brief"]
     assert all(order.count(n) == 1 for n in chain)
     assert all(k in values for k in ("skill_analysis", "demand_analysis", "confidence_tags", "relevance_stats"))
 

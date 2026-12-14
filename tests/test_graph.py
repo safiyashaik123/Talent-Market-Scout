@@ -251,7 +251,7 @@ def test_salary_analysis_runs_once_after_relevance_and_before_preview():
                         settings=make_settings())
     order, values = run_with_updates(graph, "Data Analyst", "Bangalore", "s1")
     assert order.index("filter_relevance") < order.index("analyse_salary") < order.index("preview")
-    assert order.count("analyse_salary") == 1 and order[-1] == "preview"
+    assert order.count("analyse_salary") == 1 and order[-2:] == ["preview", "write_brief"]  # Day 5 adds the brief node last
 
     sa = values["salary_analysis"]
     assert (sa["status"], sa["country"], sa["currency"]) == ("available", "in", "INR")

@@ -1,0 +1,682 @@
+{
+  "schema_version": "1",
+  "status": "ok",
+  "detail_level": "aggregate_only",
+  "generated_at": "2026-12-14T09:00:00Z",
+  "request": {
+    "role": "Data Analyst",
+    "location": "Bangalore",
+    "details": "",
+    "resolved_role": "Data Analyst",
+    "resolved_location": "Bangalore, India",
+    "country": "in",
+    "title_variants": [
+      "data analyst"
+    ],
+    "max_days_old": 30
+  },
+  "summary": "For Data Analyst in Bangalore, India, 63 relevant Adzuna postings were analysed from 5 distinct employers. Advertised pay (non-predicted, 30 postings) has a middle 50% of INR 564,500 to INR 593,500 per year (annual assumed). Hiring outlook: Competitive, a demand-side proxy with Medium confidence.",
+  "insights": [
+    {
+      "id": "volume",
+      "text": "63 postings relevant to the requested role were analysed (63 unique postings fetched). Adzuna reports about 63 matches in total (approximate).",
+      "n": 63,
+      "confidence": "High",
+      "confidence_key": "volume"
+    },
+    {
+      "id": "recency",
+      "text": "63 of 63 dated postings are from the last 14 days. The typical (middle) age is 7.0 days.",
+      "n": 63,
+      "confidence": "High",
+      "confidence_key": "recency"
+    },
+    {
+      "id": "employers",
+      "text": "5 distinct employers are hiring among the 55 postings with a named employer; the top 3 account for 69.1% of them.",
+      "n": 55,
+      "confidence": "High",
+      "confidence_key": "employers"
+    },
+    {
+      "id": "salary",
+      "text": "Advertised, non-predicted salary midpoints: median INR 579,000; middle 50% INR 564,500 to INR 593,500 per year (annual assumed), based on 30 postings. 47.6% of relevant postings disclose a usable range.",
+      "n": 30,
+      "confidence": "Medium",
+      "confidence_key": "salary"
+    },
+    {
+      "id": "skills",
+      "text": "Most frequently mentioned technical skills, as lower bounds from description snippets: Python (at least 63.5%), Excel (at least 36.5%), Power BI (at least 36.5%), SQL (at least 36.5%), A/B testing (at least 31.7%). Soft skills named most often: Communication (at least 36.5%), Stakeholder management (at least 31.7%).",
+      "n": 63,
+      "confidence": "Medium",
+      "confidence_key": "skills"
+    },
+    {
+      "id": "contract",
+      "text": "20 of 63 postings state a contract time or type; the working arrangement (remote, hybrid, on-site) is not provided by Adzuna and is not inferred.",
+      "n": 20,
+      "confidence": "Medium",
+      "confidence_key": "contract"
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "title_candidates": [],
+    "title_note": "Individual listing titles are omitted in aggregate-only briefs; the requested role is shown.",
+    "salary_band": {
+      "status": "available",
+      "currency": "INR",
+      "period": "annual (assumed)",
+      "low": 564500.0,
+      "median": 579000.0,
+      "high": 593500.0,
+      "n": 30,
+      "coverage_pct": 47.6,
+      "confidence": "Medium",
+      "note": ""
+    },
+    "top_skills": [
+      {
+        "name": "Python",
+        "kind": "technical",
+        "count": 40,
+        "pct": 63.5,
+        "confidence": "Medium"
+      },
+      {
+        "name": "Excel",
+        "kind": "technical",
+        "count": 23,
+        "pct": 36.5,
+        "confidence": "Medium"
+      },
+      {
+        "name": "Power BI",
+        "kind": "technical",
+        "count": 23,
+        "pct": 36.5,
+        "confidence": "Medium"
+      },
+      {
+        "name": "SQL",
+        "kind": "technical",
+        "count": 23,
+        "pct": 36.5,
+        "confidence": "Medium"
+      },
+      {
+        "name": "A/B testing",
+        "kind": "technical",
+        "count": 20,
+        "pct": 31.7,
+        "confidence": "Medium"
+      },
+      {
+        "name": "Communication",
+        "kind": "soft",
+        "count": 23,
+        "pct": 36.5,
+        "confidence": "Medium"
+      },
+      {
+        "name": "Stakeholder management",
+        "kind": "soft",
+        "count": 20,
+        "pct": 31.7,
+        "confidence": "Medium"
+      }
+    ],
+    "skills_note": "Counts are lower bounds from description snippets, and skills come from a fixed catalogue."
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "1 of 3 demand-side signals are high: volume not high (63 relevant postings); freshness high (100.0% of 63 dated postings are from the last 14 days); employer breadth not high (5 distinct employers, top 3 hold 69.1%). This is a proxy from posting data only; talent supply was not measured.",
+    "high_signals": 1,
+    "signals": [
+      {
+        "name": "volume",
+        "high": false,
+        "value": 63.0,
+        "threshold": "100 or more relevant postings",
+        "detail": "63 relevant postings"
+      },
+      {
+        "name": "freshness",
+        "high": true,
+        "value": 100.0,
+        "threshold": "50% or more from the last 14 days",
+        "detail": "100.0% of 63 dated postings are from the last 14 days"
+      },
+      {
+        "name": "employer breadth",
+        "high": false,
+        "value": 5.0,
+        "threshold": "15+ employers and top 3 at most 50%",
+        "detail": "5 distinct employers, top 3 hold 69.1%"
+      }
+    ],
+    "confidence": "Medium",
+    "basis": "Demand-side proxy computed from posting data only; it is NOT a measurement of talent supply. Hard to fill = all 3 demand signals are high, Competitive = 1 or 2, Favourable = none. Thresholds are judgement calls: volume needs 100+ relevant postings (the sample is capped by the search target), freshness needs 50%+ of dated postings from the last 14 days, breadth needs 15+ distinct employers with the top 3 holding at most 50% of named postings. Confidence is the lowest of the volume, recency and employer tags, never above Medium, and Low when fewer than 10 postings are relevant."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "assumptions": [
+      "Treated Bangalore as the city of Bengaluru."
+    ],
+    "search": {
+      "fetched": 63,
+      "relevant": 63,
+      "excluded_by_rules": 0,
+      "excluded_after_model_review": 0,
+      "kept_unverified": 0,
+      "broaden_rounds": 0,
+      "adzuna_reported_matches": 63,
+      "country": "in",
+      "where": "Bangalore",
+      "max_days_old": 30
+    },
+    "notes": [
+      "63 unique postings fetched; 63 judged relevant to the requested role (0 excluded by rules, 0 after model review).",
+      "The search was broadened 0 time(s).",
+      "Salary, skill, demand and confidence analyses are deterministic code; no LLM wrote any figure."
+    ]
+  },
+  "data_quality": {
+    "partial_fetch_failure": false,
+    "fetch_errors": [],
+    "sample_truncated": false,
+    "unverified_relevance_share_pct": 0.0,
+    "description_note": "60 of 63 descriptions are exactly 500 characters long, which indicates truncation: the text is a snippet, not the full description.",
+    "warnings": [
+      "60 of 63 descriptions are exactly 500 characters long, which indicates truncation: the text is a snippet, not the full description."
+    ]
+  },
+  "failure_reason": "",
+  "analyses": {
+    "salary": {
+      "status": "available",
+      "reason": "30 of 63 relevant postings have a valid, non-predicted salary range.",
+      "country": "in",
+      "currency": "INR",
+      "currency_source": "ISO 4217 currency of the country (Unicode CLDR territory data). Adzuna reporting in this local currency is an assumption.",
+      "period": "annual",
+      "units_assumption": "Assumption: Adzuna salary_min and salary_max are treated as ANNUAL amounts in the country's local currency. This is not verified for every posting, and the Adzuna documentation reviewed does not state the period or currency of these fields. It rests on 5 manually inspected listings (India and the US): INR 10,000-20,000 per month appeared in the API as 120,000-240,000, and $95-$101.05 per hour as 197,600-210,184 (two listings showed a conversion, two were already annual, one gave no period). No conversion is applied here.",
+      "units_inspected": true,
+      "min_records": 5,
+      "counts": {
+        "relevant_postings": 63,
+        "eligible": 30,
+        "predicted": 3,
+        "no_salary": 30,
+        "incomplete": 0,
+        "invalid": 0,
+        "reversed": 0,
+        "unknown_predicted_flag": 0,
+        "other_country": 0,
+        "country_unknown": 0,
+        "other_country_breakdown": {}
+      },
+      "coverage_pct": 47.6,
+      "stats": {
+        "n": 30,
+        "median": 579000.0,
+        "p25": 564500.0,
+        "p75": 593500.0,
+        "observed_min": 400000.0,
+        "observed_max": 758000.0,
+        "method": "Midpoint (salary_min + salary_max) / 2 per eligible posting; median; 25th and 75th percentiles by linear interpolation (Python statistics.quantiles, method='inclusive')."
+      },
+      "predicted": {
+        "label": "Adzuna-predicted estimates. They are not advertised pay and are excluded from the statistics.",
+        "count": 3,
+        "valid_range_count": 3,
+        "observed_min": null,
+        "observed_max": null
+      },
+      "notes": []
+    },
+    "skills": {
+      "status": "available",
+      "reason": "63 of 63 relevant postings have enough description text to analyse.",
+      "lower_bound": true,
+      "basis": "Lower-bound estimates. A skill is counted only when its name appears in the posting title or in the description text Adzuna returned, which is usually a short snippet rather than the full description. A skill mentioned only in the unseen part of a posting is not counted, so true demand is at least these figures. Percentages use postings with at least 50 characters of description as the denominator. Skills come from a fixed catalogue, so skills outside it are not reported.",
+      "relevant_postings": 63,
+      "analysable_postings": 63,
+      "no_text_postings": 0,
+      "min_description_chars": 50,
+      "min_support": 2,
+      "batch_size": 50,
+      "technical": [
+        {
+          "id": "python",
+          "name": "Python",
+          "kind": "technical",
+          "count": 40,
+          "pct": 63.5,
+          "supporting_ids": [],
+          "matched_forms": {
+            "Python": 40
+          }
+        },
+        {
+          "id": "excel",
+          "name": "Excel",
+          "kind": "technical",
+          "count": 23,
+          "pct": 36.5,
+          "supporting_ids": [],
+          "matched_forms": {
+            "excel": 23
+          }
+        },
+        {
+          "id": "power_bi",
+          "name": "Power BI",
+          "kind": "technical",
+          "count": 23,
+          "pct": 36.5,
+          "supporting_ids": [],
+          "matched_forms": {
+            "Power BI": 23
+          }
+        },
+        {
+          "id": "sql",
+          "name": "SQL",
+          "kind": "technical",
+          "count": 23,
+          "pct": 36.5,
+          "supporting_ids": [],
+          "matched_forms": {
+            "SQL": 23
+          }
+        },
+        {
+          "id": "ab_testing",
+          "name": "A/B testing",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [],
+          "matched_forms": {
+            "A/B testing": 20
+          }
+        },
+        {
+          "id": "aws",
+          "name": "AWS",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [],
+          "matched_forms": {
+            "AWS": 20
+          }
+        },
+        {
+          "id": "dbt",
+          "name": "dbt",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [],
+          "matched_forms": {
+            "dbt": 20
+          }
+        },
+        {
+          "id": "pandas",
+          "name": "pandas",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [],
+          "matched_forms": {
+            "pandas": 20
+          }
+        },
+        {
+          "id": "snowflake",
+          "name": "Snowflake",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [],
+          "matched_forms": {
+            "Snowflake": 20
+          }
+        },
+        {
+          "id": "statistics",
+          "name": "Statistical analysis",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [],
+          "matched_forms": {
+            "statistics": 20
+          }
+        },
+        {
+          "id": "tableau",
+          "name": "Tableau",
+          "kind": "technical",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [],
+          "matched_forms": {
+            "Tableau": 20
+          }
+        }
+      ],
+      "soft": [
+        {
+          "id": "communication",
+          "name": "Communication",
+          "kind": "soft",
+          "count": 23,
+          "pct": 36.5,
+          "supporting_ids": [],
+          "matched_forms": {
+            "communication skills": 23
+          }
+        },
+        {
+          "id": "stakeholder_management",
+          "name": "Stakeholder management",
+          "kind": "soft",
+          "count": 20,
+          "pct": 31.7,
+          "supporting_ids": [],
+          "matched_forms": {
+            "stakeholder management": 20
+          }
+        }
+      ],
+      "technical_found": 11,
+      "soft_found": 2,
+      "postings_with_any_skill": 63,
+      "catalogue_coverage_pct": 100.0,
+      "evidence": {
+        "described_postings": 63,
+        "min_length": 366,
+        "max_length": 500,
+        "most_common_length": 500,
+        "most_common_count": 60,
+        "truncation_suspected": true,
+        "note": "60 of 63 descriptions are exactly 500 characters long, which indicates truncation: the text is a snippet, not the full description."
+      },
+      "catalogue_version": "2026.12-v2",
+      "catalogue_size": 128,
+      "notes": [
+        "60 of 63 descriptions are exactly 500 characters long, which indicates truncation: the text is a snippet, not the full description."
+      ]
+    },
+    "demand": {
+      "status": "available",
+      "as_of": "2026-12-14",
+      "relevant_postings": 63,
+      "fetched_postings": 63,
+      "total_available": 63,
+      "sample_truncated": false,
+      "countries": {
+        "in": 63
+      },
+      "employers": [
+        {
+          "name": "Employer 1",
+          "key": "employer-1",
+          "count": 18,
+          "share_pct": 32.7,
+          "variants": {}
+        },
+        {
+          "name": "Employer 2",
+          "key": "employer-2",
+          "count": 11,
+          "share_pct": 20.0,
+          "variants": {}
+        },
+        {
+          "name": "Employer 3",
+          "key": "employer-3",
+          "count": 9,
+          "share_pct": 16.4,
+          "variants": {}
+        },
+        {
+          "name": "Employer 4",
+          "key": "employer-4",
+          "count": 9,
+          "share_pct": 16.4,
+          "variants": {}
+        },
+        {
+          "name": "Employer 5",
+          "key": "employer-5",
+          "count": 8,
+          "share_pct": 14.5,
+          "variants": {}
+        }
+      ],
+      "employers_named_postings": 55,
+      "employers_unlisted_postings": 8,
+      "distinct_employers": 5,
+      "top3_share_pct": 69.1,
+      "parsed_dates": 63,
+      "unparseable_dates": 0,
+      "future_dated": 0,
+      "newest": "2026-12-13",
+      "oldest": "2026-12-01",
+      "typical_age_days": 7.0,
+      "windows": [
+        {
+          "days": 7,
+          "count": 28,
+          "lower_bound": false
+        },
+        {
+          "days": 14,
+          "count": 63,
+          "lower_bound": false
+        },
+        {
+          "days": 30,
+          "count": 63,
+          "lower_bound": false
+        }
+      ],
+      "weekly": [
+        {
+          "week_start": "2026-11-09",
+          "count": 0
+        },
+        {
+          "week_start": "2026-11-16",
+          "count": 0
+        },
+        {
+          "week_start": "2026-11-23",
+          "count": 0
+        },
+        {
+          "week_start": "2026-11-30",
+          "count": 30
+        },
+        {
+          "week_start": "2026-12-07",
+          "count": 33
+        },
+        {
+          "week_start": "2026-12-14",
+          "count": 0
+        }
+      ],
+      "contract_time": {
+        "full_time": 20,
+        "not stated": 43
+      },
+      "contract_type": {
+        "not stated": 63
+      },
+      "contract_stated_postings": 20,
+      "working_arrangement": "Not provided by Adzuna's fields; not inferred.",
+      "notes": [
+        "8 posting(s) had no usable employer name (blank or a placeholder such as 'Confidential')."
+      ]
+    },
+    "confidence": {
+      "volume": {
+        "level": "High",
+        "n": 63,
+        "reasons": [
+          "Relevant postings: n=63. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "employers": {
+        "level": "High",
+        "n": 55,
+        "reasons": [
+          "Postings with a named employer: n=55. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "recency": {
+        "level": "High",
+        "n": 63,
+        "reasons": [
+          "Postings with a readable date: n=63. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "contract": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings stating a contract field: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "salary": {
+        "level": "Medium",
+        "n": 30,
+        "reasons": [
+          "Postings with a usable salary range: n=30. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low.",
+          "limit: salary figures assume Adzuna amounts are annual and in local currency, which is unverified.",
+          "limit: usable non-predicted salary ranges covers 30 of 63 relevant postings (47.6%), under 50%."
+        ]
+      },
+      "skills": {
+        "level": "Medium",
+        "n": 63,
+        "reasons": [
+          "Postings with a readable description: n=63. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low.",
+          "limit: skills come from description snippets, so counts are lower bounds."
+        ]
+      },
+      "skill:python": {
+        "level": "Medium",
+        "n": 40,
+        "reasons": [
+          "Postings mentioning Python: n=40. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low.",
+          "limit: skills come from description snippets, so counts are lower bounds."
+        ]
+      },
+      "skill:excel": {
+        "level": "Medium",
+        "n": 23,
+        "reasons": [
+          "Postings mentioning Excel: n=23. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:power_bi": {
+        "level": "Medium",
+        "n": 23,
+        "reasons": [
+          "Postings mentioning Power BI: n=23. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:sql": {
+        "level": "Medium",
+        "n": 23,
+        "reasons": [
+          "Postings mentioning SQL: n=23. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:ab_testing": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning A/B testing: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:aws": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning AWS: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:dbt": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning dbt: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:pandas": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning pandas: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:snowflake": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning Snowflake: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:statistics": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning Statistical analysis: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:tableau": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning Tableau: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:communication": {
+        "level": "Medium",
+        "n": 23,
+        "reasons": [
+          "Postings mentioning Communication: n=23. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:stakeholder_management": {
+        "level": "Medium",
+        "n": 20,
+        "reasons": [
+          "Postings mentioning Stakeholder management: n=20. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "One snapshot of Adzuna postings. There is no trend or history, so the hiring outlook cannot say whether the market is heating up or cooling down.",
+    "The hiring outlook is a demand-side proxy; the number of available candidates is not measured.",
+    "Descriptions returned by Adzuna are short snippets, so skill counts are lower bounds. Skills come from a fixed, hand-written catalogue and anything outside it is not reported.",
+    "Adzuna is the only source and does not list every posting. Duplicates are removed by title, company and location.",
+    "Salary figures assume Adzuna amounts are annual and in the local currency; this is not verified for every posting. Adzuna-predicted salaries are excluded from the statistics. A posting that has a salary but no predicted flag from Adzuna is currently treated as not predicted (a known issue awaiting a separate fix).",
+    "Employer names are grouped with a heuristic (case, punctuation and legal suffixes are ignored).",
+    "Confidence levels use rule-of-thumb thresholds (30+ postings High, 10-29 Medium, fewer Low) and are not statistical probabilities.",
+    "The total number of matches Adzuna reports is the largest count from any single title search, so it is approximate."
+  ],
+  "attribution": "Job-market data: The Adzuna API (https://www.adzuna.co.uk). Adzuna is the source of all posting, salary and vacancy data in this brief.",
+  "detail_note": "Aggregate-only: no individual listing details (ids, titles, links, locations, descriptions), no employer names and no Adzuna-predicted salary ranges. This does not resolve every Adzuna licensing question.",
+  "evidence": null
+}

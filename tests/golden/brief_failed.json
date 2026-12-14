@@ -1,0 +1,60 @@
+{
+  "schema_version": "1",
+  "status": "failed",
+  "detail_level": "local_full",
+  "generated_at": "2026-12-14T09:00:00Z",
+  "request": {
+    "role": "Data Analyst",
+    "location": "Bangalore",
+    "details": "",
+    "resolved_role": "Data Analyst",
+    "resolved_location": "Bangalore",
+    "country": "",
+    "title_variants": [],
+    "max_days_old": null
+  },
+  "summary": "No market brief could be produced: No postings found.",
+  "insights": [],
+  "recommendations": null,
+  "hiring_outlook": null,
+  "run_notes": {
+    "questions_asked": [],
+    "assumptions": [],
+    "search": {
+      "fetched": 0,
+      "relevant": 0,
+      "excluded_by_rules": 0,
+      "excluded_after_model_review": 0,
+      "kept_unverified": 0,
+      "broaden_rounds": 0,
+      "adzuna_reported_matches": null,
+      "country": "",
+      "where": "",
+      "max_days_old": null
+    },
+    "notes": []
+  },
+  "data_quality": {
+    "partial_fetch_failure": false,
+    "fetch_errors": [],
+    "sample_truncated": false,
+    "unverified_relevance_share_pct": null,
+    "description_note": "",
+    "warnings": []
+  },
+  "failure_reason": "No postings found.",
+  "analyses": {},
+  "limitations": [
+    "One snapshot of Adzuna postings. There is no trend or history, so the hiring outlook cannot say whether the market is heating up or cooling down.",
+    "The hiring outlook is a demand-side proxy; the number of available candidates is not measured.",
+    "Descriptions returned by Adzuna are short snippets, so skill counts are lower bounds. Skills come from a fixed, hand-written catalogue and anything outside it is not reported.",
+    "Adzuna is the only source and does not list every posting. Duplicates are removed by title, company and location.",
+    "Salary figures assume Adzuna amounts are annual and in the local currency; this is not verified for every posting. Adzuna-predicted salaries are excluded from the statistics. A posting that has a salary but no predicted flag from Adzuna is currently treated as not predicted (a known issue awaiting a separate fix).",
+    "Employer names are grouped with a heuristic (case, punctuation and legal suffixes are ignored).",
+    "Confidence levels use rule-of-thumb thresholds (30+ postings High, 10-29 Medium, fewer Low) and are not statistical probabilities.",
+    "The total number of matches Adzuna reports is the largest count from any single title search, so it is approximate."
+  ],
+  "attribution": "Job-market data: The Adzuna API (https://www.adzuna.co.uk). Adzuna is the source of all posting, salary and vacancy data in this brief.",
+  "detail_note": "Local report with a per-posting evidence index. Do not publish it: Adzuna's terms restrict publishing listings and require written agreement for uses beyond personal or academic research.",
+  "evidence": null
+}

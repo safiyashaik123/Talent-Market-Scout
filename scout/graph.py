@@ -38,6 +38,7 @@ def build_graph(llm: Any = None, search_tool: Any = None, checkpointer: Any = No
     g.add_node("assign_confidence", nodes.assign_confidence)  # Day 4: deterministic, no LLM
     g.add_node("preview", nodes.preview)  # Day 2: replaced by analyse -> write_brief
     g.add_node("failed", nodes.failed)
+    g.add_node("write_brief", nodes.write_brief)  # Day 5: structured brief (JSON + Markdown), deterministic
 
     g.add_edge(START, "intake")
     g.add_edge("intake", "check_clarity")
@@ -55,8 +56,9 @@ def build_graph(llm: Any = None, search_tool: Any = None, checkpointer: Any = No
     g.add_edge("analyse_demand", "assign_confidence")
     g.add_edge("assign_confidence", "preview")
     g.add_edge("broaden", "fetch")
-    g.add_edge("preview", END)
-    g.add_edge("failed", END)
+    g.add_edge("preview", "write_brief")
+    g.add_edge("failed", "write_brief")
+    g.add_edge("write_brief", END)
 
     # The checkpointer is what lets a paused run resume later on the same thread_id.
     return g.compile(checkpointer=checkpointer or MemorySaver())

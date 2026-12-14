@@ -3,10 +3,11 @@
 A human-in-the-loop LangGraph agent that turns a hiring request ("Data Analyst, Bangalore")
 into an evidence-backed talent market brief built from real Adzuna job postings.
 
-**Status: Day 2 in progress.** Working: typed state, clarification pause/resume, search planning,
-Adzuna tool calling, dedupe, broaden-and-retry loop, relevance filtering, deterministic salary
-analysis, failure handling. Skills, demand analysis and the structured brief are still to come (the
-`preview` node is a placeholder that reports real counts and the salary section).
+**Status: Day 5 (brief).** Working: typed state, clarification pause/resume, search planning, Adzuna tool
+calling, dedupe, broaden-and-retry loop, relevance filtering, deterministic salary, skills, demand and
+confidence analysis, and a recruiter-ready **Market Brief** (JSON + Markdown) written by a dedicated
+`write_brief` node. Analysis is plain Python rather than an LLM call, so every number can be traced to the
+postings; the LLM is used only for clarity, search planning, tool calling and borderline titles.
 
 ## Setup (Windows PowerShell)
 
@@ -22,6 +23,9 @@ copy .env.example .env      # then open .env and add your keys
 ```powershell
 python -m scout.cli "Data Analyst" "Bangalore"   # clear request: no pause
 python -m scout.cli "Engineer" "Texas"           # ambiguous: pauses and asks questions
+python -m scout.cli "Engineer" "Texas" --answer "Software engineer" --answer "Austin"   # pre-supply answers
+python -m scout.cli "Data Analyst" "Bangalore" --out output/da-blr          # also write brief.json + brief.md
+python -m scout.cli "Data Analyst" "Bangalore" --out samples/clear --aggregate-only   # public-safe sample
 python -m scout.cli --diagram                    # print the graph as a Mermaid diagram
 pytest -q                                        # tests (no API keys needed)
 ```
@@ -36,6 +40,8 @@ START -> intake -> check_clarity --clear--> plan -> fetch -> filter_relevance --
                      clarify  (interrupt)                      broaden                         |
                                                                                                v
                                           preview <- assign_confidence <- analyse_demand <-----+
+                                             |
+                                        write_brief  (failed also goes to write_brief)
                                              |
                                             END
 ```
@@ -103,6 +109,32 @@ fetch sample (volume and recency), skills always at most Medium (snippets), and 
 The salary analysis is unchanged by Day 4: `tests/test_salary_regression.py` compares it with golden files
 generated from the pre-Day-4 code (`tests/golden/`).
 
+## The Market Brief (Day 5)
+
+`write_brief` runs last (also after `failed`) and is deterministic: no LLM, no network. It builds a Pydantic
+`MarketBrief` (`scout/brief_schemas.py`) and renders it as JSON and readable Markdown:
+
+1. **Summary** (2-3 sentences). 2. **Insights**, each with a confidence tag and the number of postings behind it.
+3. **Recommendations**: suggested job title, salary band (middle 50%, median, share of postings disclosing pay)
+and top skills. 4. **Hiring outlook**: exactly one of Favourable / Competitive / Hard to fill, with a one-line
+reason. 5. **Run notes**: questions asked, answers given, postings analysed, assumptions.
+It also carries data-quality warnings (including partial fetch failures, with credentials redacted),
+limitations and Adzuna attribution. `generated_at` comes from an injected clock, so tests are reproducible.
+
+**Hiring outlook rubric (a demand-side proxy, NOT a measurement of talent supply).** Three signals:
+volume (100+ relevant postings; the sample is capped by the search target), freshness (50%+ of dated postings
+in the last 14 days) and employer breadth (15+ distinct employers, top 3 holding at most 50%). All three high =
+Hard to fill, one or two = Competitive, none = Favourable. These thresholds are judgement calls, not
+validated. Confidence is the lowest of the volume/recency/employer tags, never above Medium, and Low when
+fewer than 10 postings are relevant.
+
+**Detail levels.** The default brief includes a per-posting evidence index and is for your own machine
+(`--out` refuses `samples` folders without `--aggregate-only`). `--aggregate-only` uses a structural allow-list:
+no posting ids, titles, links, locations, descriptions, raw notes or predicted-salary ranges, and employers are
+shown as "Employer 1..N". Adzuna requires attribution ("The Adzuna API", linked to adzuna.co.uk), which every
+brief carries. Aggregate-only output reduces the risk but **does not resolve every Adzuna licensing question**;
+read Adzuna's terms yourself before publishing anything.
+
 ## Layout
 
 | File | Job |
@@ -119,13 +151,19 @@ generated from the pre-Day-4 code (`tests/golden/`).
 | `scout/demand.py` | Employers, recency, contract fields, report section |
 | `scout/confidence.py` | Low/Medium/High tags from sample size and evidence quality |
 | `scout/analysis_schemas.py` | Pydantic models for the Day 4 results |
+| `scout/brief_schemas.py` | Pydantic models for the brief |
+| `scout/brief.py` | Brief assembly, outlook rubric, aggregate projection, Markdown/JSON rendering |
 | `scout/adzuna_client.py` | HTTP, retries with backoff, disk cache, normalisation |
 | `scout/llm.py` | Gemini setup and retry wrapper for structured output |
 | `scout/schemas.py` | Pydantic models |
 | `scout/prompts.py` | All prompts |
 | `scout/dedupe.py` | Duplicate removal |
 
-## Known limitations (so far)
+## Known limitations
+
+- Adzuna returns about 500-character snippets, so skill counts are lower bounds; salary data is sparse and unverified as annual.
+- The hiring outlook uses demand signals only; talent supply is not measured and there is no trend over time.
+- A posting with no `salary_is_predicted` flag is treated as not predicted (a known issue awaiting a separate fix).
 
 - Tested with fake LLM/jobs objects; the live Gemini and Adzuna calls are only as verified as your own runs.
 - Adzuna's supported-country list in `adzuna_client.py` is from memory; check developer.adzuna.com.

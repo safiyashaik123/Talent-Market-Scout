@@ -14,3 +14,6 @@ __pycache__/
 # Never commit the confidential assessment document
 *Assessment*.pdf
 Joveo*.pdf
+
+# Local full-detail briefs (contain per-posting data)
+output/

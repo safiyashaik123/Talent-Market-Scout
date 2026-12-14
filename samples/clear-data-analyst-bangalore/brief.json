@@ -1,0 +1,577 @@
+{
+  "schema_version": "1",
+  "status": "ok",
+  "detail_level": "aggregate_only",
+  "generated_at": "2026-12-14T14:53:39Z",
+  "request": {
+    "role": "Data Analyst",
+    "location": "Bangalore",
+    "details": "",
+    "resolved_role": "Data Analyst",
+    "resolved_location": "Bangalore, India",
+    "country": "in",
+    "title_variants": [
+      "Data Analyst",
+      "Business Analyst",
+      "Data Analytics Specialist"
+    ],
+    "max_days_old": 30
+  },
+  "summary": "For Data Analyst in Bangalore, India, 51 relevant Adzuna postings were analysed from 40 distinct employers. There is not enough advertised salary data to show a pay band. Hiring outlook: Competitive, a demand-side proxy with Medium confidence.",
+  "insights": [
+    {
+      "id": "volume",
+      "text": "51 postings relevant to the requested role were analysed (93 unique postings fetched). Adzuna reports about 202 matches in total (approximate). Counts are lower bounds because the sample is smaller than what Adzuna reports.",
+      "n": 51,
+      "confidence": "Medium",
+      "confidence_key": "volume"
+    },
+    {
+      "id": "recency",
+      "text": "At least 51 of 51 dated postings are from the last 14 days. The typical (middle) age is 5.0 days.",
+      "n": 51,
+      "confidence": "Medium",
+      "confidence_key": "recency"
+    },
+    {
+      "id": "employers",
+      "text": "40 distinct employers are hiring among the 51 postings with a named employer; the top 3 account for 17.6% of them.",
+      "n": 51,
+      "confidence": "High",
+      "confidence_key": "employers"
+    },
+    {
+      "id": "salary",
+      "text": "Salary statistics are withheld: Only 2 relevant posting(s) have a valid, non-predicted salary range; at least 5 are needed before statistics are shown. 3.9% of relevant postings disclose a usable range.",
+      "n": 2,
+      "confidence": null,
+      "confidence_key": null
+    },
+    {
+      "id": "skills",
+      "text": "Most frequently mentioned technical skills, as lower bounds from description snippets: SQL (at least 7.8%), ETL/ELT (at least 5.9%), Python (at least 5.9%), Apache Spark (at least 3.9%), Data modeling (at least 3.9%). Soft skills named most often: Decision making (at least 5.9%).",
+      "n": 51,
+      "confidence": "Medium",
+      "confidence_key": "skills"
+    },
+    {
+      "id": "contract",
+      "text": "21 of 51 postings state a contract time or type; the working arrangement (remote, hybrid, on-site) is not provided by Adzuna and is not inferred.",
+      "n": 21,
+      "confidence": "Medium",
+      "confidence_key": "contract"
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "title_candidates": [],
+    "title_note": "Individual listing titles are omitted in aggregate-only briefs; the requested role is shown.",
+    "salary_band": {
+      "status": "insufficient_sample",
+      "currency": "INR",
+      "period": "annual (assumed)",
+      "low": null,
+      "median": null,
+      "high": null,
+      "n": 2,
+      "coverage_pct": 3.9,
+      "confidence": null,
+      "note": "Only 2 relevant posting(s) have a valid, non-predicted salary range; at least 5 are needed before statistics are shown."
+    },
+    "top_skills": [
+      {
+        "name": "SQL",
+        "kind": "technical",
+        "count": 4,
+        "pct": 7.8,
+        "confidence": "Low"
+      },
+      {
+        "name": "ETL/ELT",
+        "kind": "technical",
+        "count": 3,
+        "pct": 5.9,
+        "confidence": "Low"
+      },
+      {
+        "name": "Python",
+        "kind": "technical",
+        "count": 3,
+        "pct": 5.9,
+        "confidence": "Low"
+      },
+      {
+        "name": "Apache Spark",
+        "kind": "technical",
+        "count": 2,
+        "pct": 3.9,
+        "confidence": "Low"
+      },
+      {
+        "name": "Data modeling",
+        "kind": "technical",
+        "count": 2,
+        "pct": 3.9,
+        "confidence": "Low"
+      },
+      {
+        "name": "Decision making",
+        "kind": "soft",
+        "count": 3,
+        "pct": 5.9,
+        "confidence": "Low"
+      }
+    ],
+    "skills_note": "Counts are lower bounds from description snippets, and skills come from a fixed catalogue."
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "2 of 3 demand-side signals are high: volume not high (51 relevant postings); freshness high (100.0% of 51 dated postings are from the last 14 days); employer breadth high (40 distinct employers, top 3 hold 17.6%). This is a proxy from posting data only; talent supply was not measured.",
+    "high_signals": 2,
+    "signals": [
+      {
+        "name": "volume",
+        "high": false,
+        "value": 51.0,
+        "threshold": "100 or more relevant postings",
+        "detail": "51 relevant postings"
+      },
+      {
+        "name": "freshness",
+        "high": true,
+        "value": 100.0,
+        "threshold": "50% or more from the last 14 days",
+        "detail": "100.0% of 51 dated postings are from the last 14 days"
+      },
+      {
+        "name": "employer breadth",
+        "high": true,
+        "value": 40.0,
+        "threshold": "15+ employers and top 3 at most 50%",
+        "detail": "40 distinct employers, top 3 hold 17.6%"
+      }
+    ],
+    "confidence": "Medium",
+    "basis": "Demand-side proxy computed from posting data only; it is NOT a measurement of talent supply. Hard to fill = all 3 demand signals are high, Competitive = 1 or 2, Favourable = none. Thresholds are judgement calls: volume needs 100+ relevant postings (the sample is capped by the search target), freshness needs 50%+ of dated postings from the last 14 days, breadth needs 15+ distinct employers with the top 3 holding at most 50% of named postings. Confidence is the lowest of the volume, recency and employer tags, never above Medium, and Low when fewer than 10 postings are relevant."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "assumptions": [
+      "Location refers to Bangalore, Karnataka, India"
+    ],
+    "search": {
+      "fetched": 93,
+      "relevant": 51,
+      "excluded_by_rules": 24,
+      "excluded_after_model_review": 18,
+      "kept_unverified": 0,
+      "broaden_rounds": 0,
+      "adzuna_reported_matches": 202,
+      "country": "in",
+      "where": "Bangalore",
+      "max_days_old": 30
+    },
+    "notes": [
+      "93 unique postings fetched; 51 judged relevant to the requested role (24 excluded by rules, 18 after model review).",
+      "The search was broadened 0 time(s).",
+      "Salary, skill, demand and confidence analyses are deterministic code; no LLM wrote any figure."
+    ]
+  },
+  "data_quality": {
+    "partial_fetch_failure": false,
+    "fetch_errors": [],
+    "sample_truncated": true,
+    "unverified_relevance_share_pct": 0.0,
+    "description_note": "51 of 51 descriptions are exactly 500 characters long, which indicates truncation: the text is a snippet, not the full description.",
+    "warnings": [
+      "Adzuna reports more matching postings than were fetched; volume figures are lower bounds.",
+      "51 of 51 descriptions are exactly 500 characters long, which indicates truncation: the text is a snippet, not the full description."
+    ]
+  },
+  "failure_reason": "",
+  "analyses": {
+    "salary": {
+      "status": "insufficient_sample",
+      "reason": "Only 2 relevant posting(s) have a valid, non-predicted salary range; at least 5 are needed before statistics are shown.",
+      "country": "in",
+      "currency": "INR",
+      "currency_source": "ISO 4217 currency of the country (Unicode CLDR territory data). Adzuna reporting in this local currency is an assumption.",
+      "period": "annual",
+      "units_assumption": "Assumption: Adzuna salary_min and salary_max are treated as ANNUAL amounts in the country's local currency. This is not verified for every posting, and the Adzuna documentation reviewed does not state the period or currency of these fields. It rests on 5 manually inspected listings (India and the US): INR 10,000-20,000 per month appeared in the API as 120,000-240,000, and $95-$101.05 per hour as 197,600-210,184 (two listings showed a conversion, two were already annual, one gave no period). No conversion is applied here.",
+      "units_inspected": true,
+      "min_records": 5,
+      "counts": {
+        "relevant_postings": 51,
+        "eligible": 2,
+        "predicted": 0,
+        "no_salary": 49,
+        "incomplete": 0,
+        "invalid": 0,
+        "reversed": 0,
+        "unknown_predicted_flag": 0,
+        "other_country": 0,
+        "country_unknown": 0,
+        "other_country_breakdown": {}
+      },
+      "coverage_pct": 3.9,
+      "stats": null,
+      "predicted": {
+        "label": "Adzuna-predicted estimates. They are not advertised pay and are excluded from the statistics.",
+        "count": 0,
+        "valid_range_count": 0,
+        "observed_min": null,
+        "observed_max": null
+      },
+      "notes": []
+    },
+    "skills": {
+      "status": "available",
+      "reason": "51 of 51 relevant postings have enough description text to analyse.",
+      "lower_bound": true,
+      "basis": "Lower-bound estimates. A skill is counted only when its name appears in the posting title or in the description text Adzuna returned, which is usually a short snippet rather than the full description. A skill mentioned only in the unseen part of a posting is not counted, so true demand is at least these figures. Percentages use postings with at least 50 characters of description as the denominator. Skills come from a fixed catalogue, so skills outside it are not reported.",
+      "relevant_postings": 51,
+      "analysable_postings": 51,
+      "no_text_postings": 0,
+      "min_description_chars": 50,
+      "min_support": 2,
+      "batch_size": 50,
+      "technical": [
+        {
+          "id": "sql",
+          "name": "SQL",
+          "kind": "technical",
+          "count": 4,
+          "pct": 7.8,
+          "supporting_ids": [],
+          "matched_forms": {
+            "PL/SQL": 1,
+            "SQL": 4
+          }
+        },
+        {
+          "id": "etl",
+          "name": "ETL/ELT",
+          "kind": "technical",
+          "count": 3,
+          "pct": 5.9,
+          "supporting_ids": [],
+          "matched_forms": {
+            "ELT": 1,
+            "ETL": 3
+          }
+        },
+        {
+          "id": "python",
+          "name": "Python",
+          "kind": "technical",
+          "count": 3,
+          "pct": 5.9,
+          "supporting_ids": [],
+          "matched_forms": {
+            "Python": 3
+          }
+        },
+        {
+          "id": "spark",
+          "name": "Apache Spark",
+          "kind": "technical",
+          "count": 2,
+          "pct": 3.9,
+          "supporting_ids": [],
+          "matched_forms": {
+            "PySpark": 2
+          }
+        },
+        {
+          "id": "data_modeling",
+          "name": "Data modeling",
+          "kind": "technical",
+          "count": 2,
+          "pct": 3.9,
+          "supporting_ids": [],
+          "matched_forms": {
+            "data modeling": 1,
+            "data modelling": 1
+          }
+        }
+      ],
+      "soft": [
+        {
+          "id": "decision_making",
+          "name": "Decision making",
+          "kind": "soft",
+          "count": 3,
+          "pct": 5.9,
+          "supporting_ids": [],
+          "matched_forms": {
+            "decision-making": 3
+          }
+        }
+      ],
+      "technical_found": 15,
+      "soft_found": 2,
+      "postings_with_any_skill": 14,
+      "catalogue_coverage_pct": 27.5,
+      "evidence": {
+        "described_postings": 51,
+        "min_length": 500,
+        "max_length": 500,
+        "most_common_length": 500,
+        "most_common_count": 51,
+        "truncation_suspected": true,
+        "note": "51 of 51 descriptions are exactly 500 characters long, which indicates truncation: the text is a snippet, not the full description."
+      },
+      "catalogue_version": "2026.12-v2",
+      "catalogue_size": 128,
+      "notes": [
+        "51 of 51 descriptions are exactly 500 characters long, which indicates truncation: the text is a snippet, not the full description."
+      ]
+    },
+    "demand": {
+      "status": "available",
+      "as_of": "2026-12-14",
+      "relevant_postings": 51,
+      "fetched_postings": 93,
+      "total_available": 202,
+      "sample_truncated": true,
+      "countries": {
+        "in": 51
+      },
+      "employers": [
+        {
+          "name": "Employer 1",
+          "key": "employer-1",
+          "count": 3,
+          "share_pct": 5.9,
+          "variants": {}
+        },
+        {
+          "name": "Employer 2",
+          "key": "employer-2",
+          "count": 3,
+          "share_pct": 5.9,
+          "variants": {}
+        },
+        {
+          "name": "Employer 3",
+          "key": "employer-3",
+          "count": 3,
+          "share_pct": 5.9,
+          "variants": {}
+        },
+        {
+          "name": "Employer 4",
+          "key": "employer-4",
+          "count": 2,
+          "share_pct": 3.9,
+          "variants": {}
+        },
+        {
+          "name": "Employer 5",
+          "key": "employer-5",
+          "count": 2,
+          "share_pct": 3.9,
+          "variants": {}
+        },
+        {
+          "name": "Employer 6",
+          "key": "employer-6",
+          "count": 2,
+          "share_pct": 3.9,
+          "variants": {}
+        },
+        {
+          "name": "Employer 7",
+          "key": "employer-7",
+          "count": 2,
+          "share_pct": 3.9,
+          "variants": {}
+        },
+        {
+          "name": "Employer 8",
+          "key": "employer-8",
+          "count": 2,
+          "share_pct": 3.9,
+          "variants": {}
+        },
+        {
+          "name": "Employer 9",
+          "key": "employer-9",
+          "count": 1,
+          "share_pct": 2.0,
+          "variants": {}
+        },
+        {
+          "name": "Employer 10",
+          "key": "employer-10",
+          "count": 1,
+          "share_pct": 2.0,
+          "variants": {}
+        }
+      ],
+      "employers_named_postings": 51,
+      "employers_unlisted_postings": 0,
+      "distinct_employers": 40,
+      "top3_share_pct": 17.6,
+      "parsed_dates": 51,
+      "unparseable_dates": 0,
+      "future_dated": 0,
+      "newest": "2026-12-14",
+      "oldest": "2026-12-04",
+      "typical_age_days": 5.0,
+      "windows": [
+        {
+          "days": 7,
+          "count": 35,
+          "lower_bound": true
+        },
+        {
+          "days": 14,
+          "count": 51,
+          "lower_bound": true
+        },
+        {
+          "days": 30,
+          "count": 51,
+          "lower_bound": true
+        }
+      ],
+      "weekly": [
+        {
+          "week_start": "2026-11-09",
+          "count": 0
+        },
+        {
+          "week_start": "2026-11-16",
+          "count": 0
+        },
+        {
+          "week_start": "2026-11-23",
+          "count": 0
+        },
+        {
+          "week_start": "2026-11-30",
+          "count": 14
+        },
+        {
+          "week_start": "2026-12-07",
+          "count": 36
+        },
+        {
+          "week_start": "2026-12-14",
+          "count": 1
+        }
+      ],
+      "contract_time": {
+        "full_time": 19,
+        "not stated": 32
+      },
+      "contract_type": {
+        "permanent": 3,
+        "contract": 2,
+        "not stated": 46
+      },
+      "contract_stated_postings": 21,
+      "working_arrangement": "Not provided by Adzuna's fields; not inferred.",
+      "notes": [
+        "Adzuna reports 202 matching postings but only 93 were fetched, so volume figures are lower bounds."
+      ]
+    },
+    "confidence": {
+      "volume": {
+        "level": "Medium",
+        "n": 51,
+        "reasons": [
+          "Relevant postings: n=51. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low.",
+          "limit: Adzuna reports more matching postings than were fetched, so this is a partial sample."
+        ]
+      },
+      "employers": {
+        "level": "High",
+        "n": 51,
+        "reasons": [
+          "Postings with a named employer: n=51. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "recency": {
+        "level": "Medium",
+        "n": 51,
+        "reasons": [
+          "Postings with a readable date: n=51. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low.",
+          "limit: Adzuna reports more matching postings than were fetched, so this is a partial sample."
+        ]
+      },
+      "contract": {
+        "level": "Medium",
+        "n": 21,
+        "reasons": [
+          "Postings stating a contract field: n=21. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skills": {
+        "level": "Medium",
+        "n": 51,
+        "reasons": [
+          "Postings with a readable description: n=51. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low.",
+          "limit: skills come from description snippets, so counts are lower bounds.",
+          "limit: only 27.5% of analysable postings mention any catalogue skill (under 50%), so the catalogue may fit this role poorly."
+        ]
+      },
+      "skill:sql": {
+        "level": "Low",
+        "n": 4,
+        "reasons": [
+          "Postings mentioning SQL: n=4. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:etl": {
+        "level": "Low",
+        "n": 3,
+        "reasons": [
+          "Postings mentioning ETL/ELT: n=3. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:python": {
+        "level": "Low",
+        "n": 3,
+        "reasons": [
+          "Postings mentioning Python: n=3. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:spark": {
+        "level": "Low",
+        "n": 2,
+        "reasons": [
+          "Postings mentioning Apache Spark: n=2. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:data_modeling": {
+        "level": "Low",
+        "n": 2,
+        "reasons": [
+          "Postings mentioning Data modeling: n=2. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      },
+      "skill:decision_making": {
+        "level": "Low",
+        "n": 3,
+        "reasons": [
+          "Postings mentioning Decision making: n=3. Size thresholds are rule-of-thumb: 30+ High, 10-29 Medium, under 10 Low."
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "One snapshot of Adzuna postings. There is no trend or history, so the hiring outlook cannot say whether the market is heating up or cooling down.",
+    "The hiring outlook is a demand-side proxy; the number of available candidates is not measured.",
+    "Descriptions returned by Adzuna are short snippets, so skill counts are lower bounds. Skills come from a fixed, hand-written catalogue and anything outside it is not reported.",
+    "Adzuna is the only source and does not list every posting. Duplicates are removed by title, company and location.",
+    "Salary figures assume Adzuna amounts are annual and in the local currency; this is not verified for every posting. Adzuna-predicted salaries are excluded from the statistics. A posting that has a salary but no predicted flag from Adzuna is currently treated as not predicted (a known issue awaiting a separate fix).",
+    "Employer names are grouped with a heuristic (case, punctuation and legal suffixes are ignored).",
+    "Confidence levels use rule-of-thumb thresholds (30+ postings High, 10-29 Medium, fewer Low) and are not statistical probabilities.",
+    "The total number of matches Adzuna reports is the largest count from any single title search, so it is approximate."
+  ],
+  "attribution": "Job-market data: The Adzuna API (https://www.adzuna.co.uk). Adzuna is the source of all posting, salary and vacancy data in this brief.",
+  "detail_note": "Aggregate-only: no individual listing details (ids, titles, links, locations, descriptions), no employer names and no Adzuna-predicted salary ranges. This does not resolve every Adzuna licensing question.",
+  "evidence": null
+}

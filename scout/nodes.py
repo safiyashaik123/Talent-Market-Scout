@@ -8,6 +8,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.types import interrupt
 
 from .adzuna_client import ADZUNA_COUNTRIES
+from .brief import build_brief, render_markdown
 from .confidence import assign_confidence
 from .confidence import markdown_section as confidence_markdown
 from .confidence import summary_line as confidence_summary
@@ -358,6 +359,18 @@ class ScoutNodes:
         lines += [f"- {p['title']} ({p['company'] or 'unknown'})" for p in postings[:5]] or ["- none"]
         lines += ["", "## Run notes"] + [f"- {n}" for n in state.get("run_notes", []) + notes]
         return {"report_markdown": "\n".join(lines), "run_notes": notes}
+
+    def write_brief(self, state: dict) -> dict:
+        """Day 5: turn the final state into the structured brief (Pydantic) and its Markdown. Deterministic, no LLM.
+
+        Runs after `preview` (successful runs) and after `failed` (so a failed run also gets an honest brief).
+        A bug here must never destroy the analysis, so any error is recorded and the report is left as it is."""
+        try:
+            brief = build_brief(state, self.clock(), aggregate_only=bool(state.get("aggregate_only")))
+            return {"brief": brief.model_dump(mode="json"), "brief_markdown": render_markdown(brief)}
+        except Exception as exc:  # noqa: BLE001 - reported, not hidden
+            message = f"{type(exc).__name__}: {exc}"
+            return {"brief_error": message, "run_notes": [f"The brief could not be built ({message})."]}
 
     def failed(self, state: dict) -> dict:
         """Explain the failure. We never fall back to made-up market insights."""
